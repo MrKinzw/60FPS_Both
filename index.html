@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TikTok 60</title>
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#101a33">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101a33;--ink:#f2f5ff;--dim:#9aa7c9;--go:#ffcf3f;--line:#2b3a66}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Alexandria,sans-serif;padding:calc(32px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom))}
+main{max-width:420px;margin:auto}
+h1{font-size:2.4rem;margin:0}
+p{color:var(--dim);line-height:1.8}
+.strip{height:44px;margin:24px 0;border-block:6px dotted var(--line);background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 22px)}
+.btn{display:block;width:100%;margin-top:12px;padding:18px;border:0;border-radius:12px;font:800 1.05rem Alexandria,sans-serif;text-align:center;background:var(--go);color:#101a33;cursor:pointer;text-decoration:none}
+.pick{background:transparent;color:var(--ink);border:2px dashed var(--line)}
+.btn:disabled{opacity:.35}
+.btn:focus-visible,.pick:focus-within{outline:3px solid var(--ink)}
+input{position:absolute;opacity:0;width:1px;height:1px}
+[hidden]{display:none!important}
+#msg{min-height:3em;text-align:center;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>TikTok 60</h1>
+<p>اختر الفيديو واضغط تشغيل. المعالجة تتم داخل جوالك، والفيديو ما ينرفع لأي مكان.</p>
+<div class="strip" aria-hidden="true"></div>
+<label class="btn pick"><span id="name">اختر الفيديو</span><input id="file" type="file" accept="video/*"></label>
+<button class="btn" id="run" disabled>تشغيل المعالجة</button>
+<button class="btn" id="save" hidden>حفظ الفيديو</button>
+<p id="msg" role="status"></p>
+<p>PRIVATE FOR &lt;2F2&gt; MADE JARALLAH</p>
+</main>
+<script src="ffmpeg.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const WASM = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm';
+let input, output;
+
+$('file').onchange = e => {
+  input = e.target.files[0];
+  output = null;
+  $('save').hidden = true;
+  $('run').disabled = !input;
+  $('name').textContent = input ? input.name : 'اختر الفيديو';
+  $('msg').textContent = '';
+};
+
+$('run').onclick = async () => {
+  $('run').disabled = $('file').disabled = true;
+  $('save').hidden = true;
+  const ff = new FFmpegWASM.FFmpeg();
+  try {
+    $('msg').textContent = 'جاري تحميل المحرك (أول مرة تأخذ وقت)...';
+    await ff.load({ coreURL: new URL('ffmpeg-core.js', location.href).href, wasmURL: WASM });
+    $('msg').textContent = 'جاري المعالجة...';
+    const dot = input.name.lastIndexOf('.');
+    const ext = dot > 0 ? input.name.slice(dot) : '.mp4';
+    const base = dot > 0 ? input.name.slice(0, dot) : input.name;
+    const src = 'in' + ext, out = 'out' + ext;
+    await ff.createDir('/w');
+    await ff.mount('WORKERFS', { blobs: [{ name: src, data: input }] }, '/w');
+    // ===== أمر ffmpeg (نفس ملف TIKTOK.bat) =====
+    const code = await ff.exec(['-itsscale', '2', '-i', '/w/' + src, '-c:v', 'copy', '-c:a', 'copy', out]);
+    if (code !== 0) throw new Error('ffmpeg ' + code);
+    const data = await ff.readFile(out);
+    output = new File([data], base + '_60fps' + ext, { type: input.type || 'video/mp4' });
+    $('save').hidden = false;
+    $('msg').textContent = 'خلصت. اضغط حفظ الفيديو.';
+  } catch (err) {
+    console.error(err);
+    $('msg').textContent = 'ما تمت المعالجة. تأكد من النت، أو جرب فيديو أصغر بصيغة MP4.';
+  } finally {
+    ff.terminate();
+    $('run').disabled = $('file').disabled = false;
+  }
+};
+
+$('save').onclick = async () => {
+  if (navigator.canShare && navigator.canShare({ files: [output] })) {
+    try { await navigator.share({ files: [output] }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(output);
+  a.download = output.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+};
+</script>
+</body>
+</html>
