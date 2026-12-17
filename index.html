@@ -5,18 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TikTok 60</title>
 <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#101a33">
+<meta name="theme-color" content="#160b2e">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#101a33;--ink:#f2f5ff;--dim:#9aa7c9;--go:#ffcf3f;--line:#2b3a66}
+:root{--bg:#160b2e;--ink:#fff;--dim:#c3b4e6;--go:#3df5d0;--line:#8b3dff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Alexandria,sans-serif;padding:calc(32px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom))}
 main{max-width:420px;margin:auto}
 h1{font-size:2.4rem;margin:0}
 p{color:var(--dim);line-height:1.8}
 .strip{height:44px;margin:24px 0;border-block:6px dotted var(--line);background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 22px)}
-.btn{display:block;width:100%;margin-top:12px;padding:18px;border:0;border-radius:12px;font:800 1.05rem Alexandria,sans-serif;text-align:center;background:var(--go);color:#101a33;cursor:pointer;text-decoration:none}
+.btn{display:block;width:100%;margin-top:12px;padding:18px;border:0;border-radius:12px;font:800 1.05rem Alexandria,sans-serif;text-align:center;background:var(--go);color:#160b2e;cursor:pointer;text-decoration:none}
 .pick{background:transparent;color:var(--ink);border:2px dashed var(--line)}
 .btn:disabled{opacity:.35}
 .btn:focus-visible,.pick:focus-within{outline:3px solid var(--ink)}
@@ -27,7 +29,7 @@ input{position:absolute;opacity:0;width:1px;height:1px}
 </head>
 <body>
 <main>
-<h1>TikTok 60</h1>
+<img src="icon.png" alt="شعار Kinzw" width="112" height="112" style="display:block;margin:0 auto 16px;border-radius:26px"><h1 style="text-align:center">TikTok 60</h1>
 <p>اختر الفيديو واضغط تشغيل. المعالجة تتم داخل جوالك، والفيديو ما ينرفع لأي مكان.</p>
 <div class="strip" aria-hidden="true"></div>
 <label class="btn pick"><span id="name">اختر الفيديو</span><input id="file" type="file" accept="video/*"></label>
