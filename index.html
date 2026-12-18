@@ -3,595 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100b0d">
-<title>KinzwTool</title>
+<title>TikTok 60</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#160b2e">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;800&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#160b2e;--ink:#fff;--dim:#c3b4e6;--go:#3df5d0;--line:#8b3dff}
 *{box-sizing:border-box}
-body{margin:0;background:#100b0d;color:#fff;font:16px/1.7 system-ui,"Segoe UI",sans-serif;padding:calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}
-main{max-width:440px;margin:auto;text-align:center}
-img{width:104px;height:104px;border-radius:50%}
-h1{margin:10px 0 0;font-size:30px}
-p{color:#a8979c;margin:6px 0}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 8px}
-button,.pick,.social a,input[type=text]{font:inherit;font-weight:700;border-radius:14px;border:2px solid #261b1f;background:#1a1215;color:#fff;padding:13px;cursor:pointer;text-decoration:none}
-.modes button[aria-pressed=true]{border-color:#ed1424;background:#3a1218}
-.pick{display:block;border:2px dashed #ed1424;padding:34px 12px;margin:14px 0;overflow-wrap:anywhere}
-.pick input{position:absolute;opacity:0;width:1px}
-.pick:focus-within{outline:2px solid #fff}
-#go,#save{width:100%;display:block;background:#ed1424;border-color:#ed1424}
-#go:disabled{opacity:.4}
-input[type=text]{width:100%;text-align:center;margin-bottom:10px;direction:ltr}
-.social{display:flex;gap:10px;margin-top:28px}
-.social a{flex:1}
-.box{border:2px solid #261b1f;border-radius:18px;padding:14px;margin:18px 0}
-.box h2{margin:0;font-size:20px}
-.box .modes{margin:10px 0}
-.plan{border:2px solid #ed1424;border-radius:14px;padding:14px 8px;color:#fff;text-decoration:none;font-weight:700}
-#activate{width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Alexandria,sans-serif;padding:calc(32px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom))}
+main{max-width:420px;margin:auto}
+h1{font-size:2.4rem;margin:0}
+p{color:var(--dim);line-height:1.8}
+.strip{height:44px;margin:24px 0;border-block:6px dotted var(--line);background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 22px)}
+.btn{display:block;width:100%;margin-top:12px;padding:18px;border:0;border-radius:12px;font:800 1.05rem Alexandria,sans-serif;text-align:center;background:var(--go);color:#160b2e;cursor:pointer;text-decoration:none}
+.pick{background:transparent;color:var(--ink);border:2px dashed var(--line)}
+.btn:disabled{opacity:.35}
+.btn:focus-visible,.pick:focus-within,.m:focus-visible,#code:focus-visible{outline:3px solid var(--ink)}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 [hidden]{display:none!important}
+#msg,#gmsg{min-height:3em;text-align:center;overflow-wrap:anywhere}
+#code{display:block;width:100%;padding:16px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:800 1.05rem Alexandria,sans-serif;text-align:center;letter-spacing:.06em;direction:ltr;text-transform:uppercase}
+#plan{text-align:center;margin:0 0 8px;color:var(--go);font-weight:800}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.m{padding:14px 8px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:800 .85rem Alexandria,sans-serif;cursor:pointer}
+.m[aria-pressed=true]{background:var(--line);border-color:var(--line)}
+#mdesc{text-align:center;min-height:3.4em;font-size:.9rem}
 </style>
 </head>
 <body>
 <main>
-<img src="icon.png" alt="شعار KinzwTool">
-<h1>KinzwTool</h1>
-<p>المعالجة داخل جهازك، والفيديو ما ينرفع لأي مكان.</p>
-<div class="modes">
-<button id="m1" aria-pressed="true">60FPS</button>
-<button id="m2" aria-pressed="false">HDR+60FPS</button>
-</div>
-<p id="hint"></p>
-<section class="box">
-<h2>الاشتراك</h2>
-<div class="modes">
-<a class="plan" href="https://ig.me/m/up_6" target="_blank" rel="noopener">اشترك شهر</a>
-<a class="plan" href="https://ig.me/m/up_6" target="_blank" rel="noopener">اشترك مدى الحياة</a>
-</div>
-<input type="text" id="key" placeholder="KZ-XXXX-XXXX-XXXX-XXXX" aria-label="كود الاشتراك">
-<button id="activate">تفعيل الكود</button>
-<p id="sub" role="status">اطلب الكود من انستا @up_6</p>
+<img src="icon.png" alt="شعار Kinzw" width="112" height="112" style="display:block;margin:0 auto 16px;border-radius:26px"><h1 style="text-align:center">TikTok 60</h1>
+
+<section id="gate" hidden>
+  <p>أدخل كود الاشتراك. الكود يشتغل على جهاز واحد فقط: أول جهاز يفعّله.</p>
+  <div class="strip" aria-hidden="true"></div>
+  <input id="code" type="text" placeholder="KZ-XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="كود الاشتراك">
+  <button class="btn" id="activate">تفعيل</button>
+  <p id="gmsg" role="status"></p>
 </section>
-<label class="pick"><span id="name">اختر الفيديو</span><input type="file" id="file" accept="video/mp4,video/quicktime,.mp4,.mov"></label>
-<button id="go" disabled>تشغيل المعالجة</button>
-<p id="status" role="status"></p>
-<a id="save" class="pick" hidden>حفظ الفيديو</a>
-<nav class="social">
-<a href="https://instagram.com/up_6" target="_blank" rel="noopener">انستا @up_6</a>
-<a href="https://www.tiktok.com/@2W98" target="_blank" rel="noopener">تيك توك @2W98</a>
-</nav>
+
+<section id="app" hidden>
+  <p id="plan"></p>
+  <p>اختر الطريقة والفيديو واضغط تشغيل. المعالجة تتم داخل جوالك، والفيديو ما ينرفع لأي مكان.</p>
+  <div class="strip" aria-hidden="true"></div>
+  <div class="methods" role="group" aria-label="الطريقة">
+    <button class="m" data-m="fps60" aria-pressed="true">١: الفريمات</button>
+    <button class="m" data-m="audio" aria-pressed="false">٢: الصوت</button>
+    <button class="m" data-m="qt" aria-pressed="false">٣: QuickTime</button>
+  </div>
+  <p id="mdesc"></p>
+  <label class="btn pick"><span id="name">اختر الفيديو</span><input id="file" type="file" accept="video/*"></label>
+  <button class="btn" id="run" disabled>تشغيل المعالجة</button>
+  <button class="btn" id="save" hidden>حفظ الفيديو</button>
+  <p id="msg" role="status"></p>
+</section>
+
+<p id="boot" style="text-align:center">جاري التحقق...</p>
+<p><bdi dir="ltr">PRIVATE FOR Kinzw &lt;INSTA @UP_6&gt;</bdi></p>
 </main>
+<script src="ffmpeg.js"></script>
 <script>
-//core
-const CONTAINERS=["moov","trak","mdia","minf","stbl","edts"];
-const hex=s=>Uint8Array.from(s.match(/../g),h=>parseInt(h,16));
-const ALT=hex("000000716d703461000000000000000100000000000000000002001000000000bb8000000000003965736473000000000380808028000200048080801a401500000000029374000293740580808008118004c0400020000680808001020000001462747274000000000002937400029374");
-const SILENCE=hex("211004608c1c"),EXTRA=17,LAST=992;
-const view=b=>new DataView(b.buffer,b.byteOffset,b.byteLength);
-const u32=(b,o)=>view(b).getUint32(o),put=(b,o,v)=>view(b).setUint32(o,v);
-const str=(b,o)=>String.fromCharCode(...b.subarray(o,o+4));
-const join=a=>{const r=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let o=0;for(const x of a){r.set(x,o);o+=x.length}return r};
-const be=(...v)=>{const r=new Uint8Array(v.length*4);v.forEach((x,i)=>put(r,i*4,x));return r};
-const table=(b,s,w)=>Array.from({length:u32(b,s-4)},(_,i)=>Array.from({length:w},(_,j)=>u32(b,s+4*(w*i+j))));
-const pack=(head,rows)=>join([head,be(rows.length,...rows.flat())]);
-const find=(box,...p)=>p.reduce((x,n)=>x&&x.kids.find(k=>k.kind===n),box);
-const need=(box,...p)=>{const x=find(box,...p);if(!x)throw Error("الملف ناقص: "+p.at(-1));return x};
-function parse(d){
-  const out=[];let pos=0;
-  while(pos+8<=d.length){
-    let size=u32(d,pos),head=8;const kind=str(d,pos+4);
-    if(size===1){size=Number(view(d).getBigUint64(pos+8));head=16}else if(size===0)size=d.length-pos;
-    if(size<head||pos+size>d.length)throw Error("ملف تالف");
-    const body=d.subarray(pos+head,pos+size);
-    out.push({kind,body,pos,size,kids:CONTAINERS.includes(kind)?parse(body):[]});pos+=size;
-  }
-  return out;
-}
-const build=x=>{const b=CONTAINERS.includes(x.kind)?join(x.kids.map(build)):x.body;return join([be(b.length+8),Uint8Array.from(x.kind,c=>c.charCodeAt(0)),b])};
-function open(data){
-  const top=parse(data),moov=top.find(b=>b.kind==="moov");
-  if(!moov||top.some(b=>b.kind==="moof"))throw Error("يلزم فيديو MP4 أو MOV عادي");
-  return {top,moov};
-}
-// الطريقة الأولى: نفس فكرة ffmpeg -itsscale 2 (مضاعفة التوقيت بدون إعادة ترميز)
-function fps60(data){
-  const {moov}=open(data);
-  const halve=b=>{const o=b.body[0]?20:12,v=u32(b.body,o);if(v%2)throw Error("توقيت الملف غير مدعوم");put(b.body,o,v/2)};
-  halve(need(moov,"mvhd"));
-  moov.kids.filter(k=>k.kind==="trak").forEach(t=>halve(need(t,"mdia","mdhd")));
-  return data;
-}
-// الطريقة الثانية: patcher.py
-function patch(data){
-  const {top,moov}=open(data);
-  const type=t=>str(need(t,"mdia","hdlr").body,8);
-  const traks=moov.kids.filter(k=>k.kind==="trak");
-  const video=traks.find(t=>type(t)==="vide"),audio=traks.find(t=>type(t)==="soun");
-  if(!video||!audio)throw Error("يلزم فيديو فيه صوت");
-  for(const t of [video,audio])t.kids=t.kids.filter(k=>k.kind!=="tref");
-  const stbl=need(audio,"mdia","minf","stbl"),mvhd=need(moov,"mvhd"),tkhd=need(audio,"tkhd"),mdhd=need(audio,"mdia","mdhd"),stsd=need(stbl,"stsd");
-  if(mvhd.body[0]||tkhd.body[0]||mdhd.body[0]||u32(mdhd.body,12)!==48000||str(stsd.body,12)!=="mp4a"||!stsd.body.some((v,i)=>v===0x11&&stsd.body[i+1]===0x90))throw Error("الصوت لازم AAC 48kHz ستيريو");
-  let mediaTime=2048;const e=find(audio,"edts","elst");
-  if(e&&e.body[0]===0)mediaTime=table(e.body,8,3).find(r=>r[1]!==0xffffffff)?.[1]??mediaTime;
-  const elst={kind:"elst",body:be(0,1,0,mediaTime,0x10000),kids:[]};
-  audio.kids=audio.kids.filter(k=>k.kind!=="edts");
-  audio.kids.splice(1,0,{kind:"edts",kids:[elst]});
-  const parts=[],moved=[];let len=0;
-  for(const b of top)if(b.kind!=="moov"){moved.push([b.pos,b.pos+b.size,len-b.pos]);parts.push(data.subarray(b.pos,b.pos+b.size));len+=b.size}
-  const first=len+8;
-  parts.push(be(8+EXTRA*SILENCE.length),Uint8Array.from("mdat",c=>c.charCodeAt(0)),...Array(EXTRA).fill(SILENCE));
-  for(const t of [video,audio])for(const box of need(t,"mdia","minf","stbl").kids){
-    if(box.kind!=="stco"&&box.kind!=="co64")continue;
-    const wide=box.kind==="co64",dv=view(box.body);
-    for(let i=0;i<u32(box.body,4);i++){
-      const o=8+i*(wide?8:4),old=wide?Number(dv.getBigUint64(o)):dv.getUint32(o);
-      const m=moved.find(m=>m[0]<=old&&old<m[1]);if(!m)throw Error("ملف تالف");
-      wide?dv.setBigUint64(o,BigInt(old+m[2])):dv.setUint32(o,old+m[2]);
-    }
-  }
-  const stsz=need(stbl,"stsz"),fixed=u32(stsz.body,4);
-  const sizes=Array.from({length:u32(stsz.body,8)},(_,i)=>fixed||u32(stsz.body,12+4*i)).concat(Array(EXTRA).fill(SILENCE.length));
-  const sz=new Uint8Array(12+4*sizes.length);put(sz,8,sizes.length);sizes.forEach((s,i)=>put(sz,12+4*i,s));stsz.body=sz;
-  const sttsBox=need(stbl,"stts"),stts=table(sttsBox.body,8,2),oldLast=stts.at(-1)[1];
-  stts.at(-1)[0]--;
-  sttsBox.body=pack(be(0),[...stts.filter(r=>r[0]),[1,LAST],[EXTRA,1024]]);
-  const duration=u32(mdhd.body,16)-oldLast+LAST+EXTRA*1024;put(mdhd.body,16,duration);
-  const chunks=find(stbl,"stco")||need(stbl,"co64"),n=u32(chunks.body,4),second=first+9*SILENCE.length;
-  chunks.body=join([chunks.body,chunks.kind==="stco"?be(first,second):be(0,first,0,second)]);put(chunks.body,4,n+2);
-  const stscBox=need(stbl,"stsc"),stsc=table(stscBox.body,8,3),sbgp=find(stbl,"sbgp");
-  if(sbgp&&sbgp.body[0]===0)sbgp.body=pack(sbgp.body.slice(0,8),[...table(sbgp.body,12,2),[EXTRA,0]]);
-  const movie=Math.round((duration-mediaTime)*u32(mvhd.body,12)/48000);
-  put(mvhd.body,16,Math.max(movie,u32(mvhd.body,16)));put(tkhd.body,20,movie);put(elst.body,8,movie);
-  const clone=parse(build(audio))[0];
-  put(need(clone,"tkhd").body,12,3);
-  need(clone,"mdia","minf","stbl","stsc").body=pack(be(0),[...stsc,[n+1,9,1],[n+2,8,1]]);
-  put(tkhd.body,12,2);put(need(video,"tkhd").body,12,1);
-  stscBox.body=pack(be(0),[...stsc,[n+1,9,1],[n+2,8,2]]);
-  stsd.body=join([be(0,2),stsd.body.subarray(8),ALT]);
-  put(mvhd.body,mvhd.body.length-4,4);
-  const others=moov.kids.filter(k=>k.kind!=="trak");others.splice(1,0,video,audio,clone);moov.kids=others;
-  return join([...parts,build(moov)]);
-}
-//ui
-// بصمة كل كود: m شهر، l مدى الحياة. احذف السطر عشان توقف الكود
-const CODES={
-"6acbca9bf01a4e183ca9dcbff5a68e38d5455aaec9ce5ec81e0b29c25ab247f0":"m",
-"dacedee1514ba375f0ed10e9d5418a1d659e2023013ce52a9d42852e0c6fcaaa":"m",
-"030fc6181e91e561d7278be9f47b8b5499f019e5e1e5263a56af154cc54512da":"m",
-"448642a7d1682f6f67b6965803c2e25bcb8d50603ad41c5da6652eae0b042b01":"m",
-"39b97d961f243c19aabcf97fa3bc361dc61e3ee82958d11768941abccf2502e1":"m",
-"80be2c916b0ca70f9636423fd6867cdd90ed3844fe43e6ec040b4baae8226d26":"m",
-"503be06e1ec651cc7ba51fa2055e6154061487659c467ea13503953159ca28ec":"m",
-"d3ee339fe10fc674ab6e816fcedd023bcd05a3e2ecb0b539c09d925c95b0d20a":"m",
-"6c421743bbc6c0dfb1df388c2e2ef01b134840b7b77182c32433cff59cc2bce8":"m",
-"00abb1f8536030c6edbcffbe4023fe15ed0b827573cbef6e6e2ba2995dd0e68b":"m",
-"6d94a5459a545d85e22d631788c52e4e7bfcd5b506ce2bb13926af92dfeb63ff":"m",
-"8aed86089e152e2fb7923c7da61ccb185ccfd863acf2752f567c9a71a3eab515":"m",
-"b29afbb0e84ddc814cc5f82e451003ea01f3139057e1c95f1eac01988b839c22":"m",
-"ed77f1833f8e3c6e26e2c1729cbc396dd3d9373c84df24ef53423306c40cc3ef":"m",
-"cf0e4bea2a1b76ffea801d5b923a3a8f9c225d12dee112fe393d005a4ee3a098":"m",
-"46a553bf747065abc6d21764bf93afc981eee3d47845b74b3c6a50a66673921c":"m",
-"b01939f58df05cad256f79ead9c92c7e5914806f96860c9d71fd75ab959272cb":"m",
-"3e515dc27468444535144f28241136a5531d680ef5f7f8d285cdf8899cb7e035":"m",
-"646b166fa47effe36011a8efcc96a968b4c368c2015fa4be2e466f31fb0ad1ea":"m",
-"76fc95f697659cdd08656eefd0b68e27b30825ae643facb926b4d85123aa3cff":"m",
-"9caa780af1b4555359ec0c3859a62da3af372ef3f924dea33fdbe6f6f6140d8a":"m",
-"e980f55c8b89a49d44e418dab022e60141650b94e73f296f4e521f33b2702b6d":"m",
-"d4524ecb43f52719127e530a7e4e60ae5cec8f7c94b86ccf43f1d429d072d178":"m",
-"0dcf44cef8cc4f3a0bc325e51675220ee8ecb217013a2bb49a457a566b3d93d8":"m",
-"f3362fe23bfd6e389c9621507746e5c3e2e336d571753dcd5bafd6862fc311d4":"m",
-"23a9eb3c025a1303ee9634ff9da94ce3cde068c2dddbffa8f640d1b33bcec081":"m",
-"47e7725af53910fe1842b15835ec7ca29d5a9fb6b56cb23b5bedf4fb81c898c0":"m",
-"caee271283548aa820fbc2797516191f156a2d3d0ebb24f906fea10093398e0a":"m",
-"41d890f604bdca129155020d30325912619fecea915bb5ebd79ccf4938458c8f":"m",
-"51d8c2b1782a7112711f61bffd5fca5466c13d41600e9c5d9906fbb6bb0470f9":"m",
-"b3e1831ce3e34d46726100c0f0a4f4ba5e368852f6ec6325f6cb21d21a704833":"m",
-"39310c66623b161d16f203d190b30d6af3b3234f62714e5b20ab8e03680bcbc8":"m",
-"a95dddcb606edaf760e921cf83f628e358edf10227660ff59bcb2d56495a49a1":"m",
-"93e7d1f0033353ea7710b75f21273213114cf30e5de7eac3dca379a5f0e2d07b":"m",
-"ee6bef2006fc720af0262964296d6b548f39540eb2cb37e9318089aa6f5ec711":"m",
-"a00bf9badd4072d95071b2c95d09e23eea1c76de895fb8a4710e7785f502839f":"m",
-"166d6204c3d445b1c91d70f5ca2fe2cdfbe7a6d9da954b950920f375aee6642a":"m",
-"c70bcf5aa676d2c77a55ede2fea00bb8d26ee985a974513dfee9f65b63b0849e":"m",
-"f826d4d64a7c9a5b6f5e0463fa07946239d328ba47eb6e97cac175d8f27caab3":"m",
-"a4f2675370c26554d93c6bbccbe2d339965bac56150f2ef63fc4336853c114b9":"m",
-"552350d653bc31642b30178589db86d0860be16c1c7daa6a3844433d748ac136":"m",
-"78e53b8e8ccad558ceac5c2717a3a74c56e2fd2829eaba044199690c24a2269a":"m",
-"3130da727f05f39e731dcfff4750e3c9314de0c1186271211f96bb079f854e32":"m",
-"edbacde4188f27def082f682326e1d62dee15afd9e8f7326c576e8237d51211b":"m",
-"5aa47a7f5aa8cb195db7144262afacb5fa816ff8465a996c37b54be1f40217fa":"m",
-"3ad0b15eac428018c22f446b79f9a00d1aeba3c4aefa2866523e34f793d7b9cf":"m",
-"5b9dce6cc88c9e66ae2f7706749503f50bd318cd905270a837d5d6a2253ad8cc":"m",
-"986a2df24169828c6070a8e30e88c1d6e4f813fbbca47ac7619e8343fdc834e0":"m",
-"1f1ab297159240f4e9dc3a043a78e8734a538fa78da3d1d64e3884dd563ca630":"m",
-"7653d6f9ecccb6a8970f72aad98b01f3f033094620983b10572e9d0c498eec2f":"m",
-"8a8956473521a273aa1955a8266dcad7da3683d540bc35e4e8b4341bba8577c1":"m",
-"991430ecf302722a52bf6830a96d0aa5684272c4397e1afedd1ac6f278d70aa4":"m",
-"292cf39d56a0418f4d7308ef628eee93bfeb1a6f171d6e18212b94e88ea4e9f5":"m",
-"17aa004be1fdf3a4b09a4fa60a63ec5f82c8b17095b61fd9ebb173fd35580045":"m",
-"10a0ab8fe9b52d01a1eebca6748f665525ac69575f50f12f4b24e773f92bf6d6":"m",
-"a5e0dde69e6745ef8f9a1f1fc998ef531b91688a64a282bdb0814a95c3b836b4":"m",
-"519efa05c5e52cb5e0a34ce79d2978223e536a5a8439123f446e63b8b5f4625c":"m",
-"d61e9883fc965f591a79085ce2e4d1739fd2d4955003ae393ca84af01736fe63":"m",
-"da787d900d8e9fef691fd4ea00000d84164f01a97977496301ec517c085d6525":"m",
-"b41c8828d7100a06b81f6c1cd8b388d74ead8b3ce66912c9d58f31d6b9022c87":"m",
-"c77a117f0a2bea9d7313c038db0db499560321d1585138f7309e33dbc92a72bf":"m",
-"d311d854cdf18fb69549b0f07448dff1e34605a1762ff1541a32200f51bbeb58":"m",
-"b2b9b77f8f076b9e15f3a80fd0b818c7cf7d867c527250abd804aaa23a905e75":"m",
-"295c96cfd2e281db260145fe41ac87a632e945a28bb586d34c4daa6d06b56acf":"m",
-"ed81d0b367f3ad2ea5cf8bd89efe96a5b72395bd566d3120b33f3b1d24fb5f36":"m",
-"0f7f5a903ef65bfabd01927d57b6dbee340b8295bb0cb4b77bfcbea906a6a637":"m",
-"1a215c1cc57d399493a7bd04a9cdcee2167f45346f11ae7ee5cb110e8429d173":"m",
-"1ffb4bc6ac9efcd14885afe7a40370bf4ce79685cdb8125cc80388410628a70c":"m",
-"711ef9c379c91392ec7da328d92f8a9489b5a5a94663cef5690836dbb7b93f90":"m",
-"6be1b98b7ee520fa6bb31f8aae46f8002575b921777c9ed1547248a9f9401e13":"m",
-"b191b60b55c88b78a35edff929cf67f58a8498784ddbf9e293f374a9eb659915":"m",
-"883bf92687554622f7bc98e4368ef09c7371e4c223e48ede8078b1e2168b01de":"m",
-"ff75f9bba63aa716d9cf480817f535c1711e62c387a858badd57c9585c08edf3":"m",
-"2608d8c49495fcf6bed2c6afd6fef2d8ac4bfd4bffd664a796e7373c03f54e97":"m",
-"3a96599e57f0284cd4fa09ff497e235d9801c0dcb2ea753cb4e274216576326a":"m",
-"29b935138692ae594a4f153d802a1a4c83f5bc0a42ec09950598c8209ed928e6":"m",
-"bf0f1e50810da9a7c20337c8852d9d24febeb132d817ad8cf8d751dd6c4374a3":"m",
-"92f97cb6604d78d1b5d59f348d2827c00bf9a9bfcc2176148add500f6db3d0d0":"m",
-"d25ed50cd2b79d28b754c384c1d883b2e367db830c318d4b691caf91dcb1f793":"m",
-"7a5a6cda8ce5e1b153d79d8cb009b4fd2777931a6d7743e7a2eb620f48b86b8c":"m",
-"a228da95e898ca5e5581148dda0e757145df2e0998ade8ba70de7d6aceb9e815":"m",
-"20fb354e7fe2a151e797192137f512297a97de99dd04aca28725da30d0f02c60":"m",
-"a616cdb2e33f65115b58763202edca4c6d5684b7c18d3bd6783bb33b90fa49d6":"m",
-"1c5920399014426fb65af18d9d446d6e6e1372aa28715f3398173ff01445cb96":"m",
-"b3a6f05d50b3995f5201245433d3c38c291f10b1cf8dd80964c408e1da9dd498":"m",
-"4b8d2b4b2acda7cb46a6261190f757940bc46880c1b95d5909f3967d7c14fda2":"m",
-"826ab22cbc81a30090336706a5f912d34d05a1b29071bc1173efa602589dd34a":"m",
-"f4be0dcf55bdce90e7e13006c6b7abe2b59b912bb81bc13a24e982f8c50c846a":"m",
-"4804b03dc3d12d72bb93bc4a1b6a9a722a344770d4af52b01b3011b5193bada3":"m",
-"71b83e8a5b055407c286c41cd9fe448394187588f101d76826efc51d815d7a3b":"m",
-"2bcf5e680746f66c8c05d56128f57b3dd03e98125cfb13bbe8701f1757e316c9":"m",
-"deea363d1a57ea8552403801c9e3bd693eb03302b59b4808dd85fbe4e9170293":"m",
-"43383315763fc546c8ccddb11b2733680b9b4728ade0975bce5edec3c3d130ff":"m",
-"e57f458dc452c9b8743439f0756e55972a9b24568790dca1287301ba750aae9a":"m",
-"52ee9b8a09c54bd7d6e70a509dfc2d5b7c724011b60cedf06df73a030572a1ea":"m",
-"a509fc370df5e0407d96606bb8a0e43f5d39afabfcdb598dd5ba75e7ca1e11d9":"m",
-"0e787ee7c860cadf03904412851398ee600b32f510fc16dcc104e18fd475e539":"m",
-"8f154d9b5beba881c09187ec7fae2b0063ac94918e6a1bdf554d760f5c4e0b9e":"m",
-"f0bd9dec4c12a117996af418b3e0f3c77fa4512cd140069a63d4190409a53c2c":"m",
-"4a632ea2c3c38d35b0a532d29d825c3421ec224cd1de7240d4f0600bac4a6625":"m",
-"c9d5976ff1c02e92fc9517920f725a9d7eb2856edffd32d8e11be4d4edfdfe03":"m",
-"62504def8053e3ebb090ebceed92a8af4c4d1a8193e0a79471e636e004839f31":"m",
-"143146b9c0b9eb588773ebbd06cb04f4f82578c0ec8f6c3456d7556539e523af":"m",
-"64643b1e7b085a5ccfce686e9580e6fb852b5ab00bc1f3c7d113ee41170165d7":"m",
-"076ebd842c48f69a4879b0c5bbb4a0b08635e8de3dd31827ea992070d76614bc":"m",
-"b706a7221bdc93f4ce0e997d5673c4f66ff02da50608b8c668567f5a136197f7":"m",
-"a177021172c777fc485d950a9227ec11d8d6b126505eddf22af70b176dab1701":"m",
-"92b63acc16f401e33e7c7898acb4f2e657dd8d06d517b9e8c5115c30c29a00b8":"m",
-"0258609f445e488f38fc4e5c93b296406ff34d723de332461b27b3b901baa93e":"m",
-"20c642f92bd4e160b50b58c00f4dfba2cdb455695a8c494826e464b225bf0567":"m",
-"46a11e28bc7131d53eb74f891c3f66059855e25b9bc5db89c94465ffc41fdf85":"m",
-"41199c6c178dedfc526a4f2ee141d0c97f417fdbc94011c33642fa7fcd876400":"m",
-"e9a965ea5c6f2809438171af2fd9f107787c557190a655b97aef856a505c4ee4":"m",
-"ebfd665c23554780a96ffe94f58bfc89c017e38a437af3f974d8e79a17bd276e":"m",
-"6313b3d0e793200f2e9c682e6e9e0b93e86defdfd9d2bd2f849997bfaeb04832":"m",
-"c04a835baa57b303de82cd89b6510b85cfcd5e94a5950c3860c2e9b07ffd3412":"m",
-"cc5d613da1e627bada928baecb03bbea0e85ed5719131673b4ec6e985afed928":"m",
-"76746faef2622572a080ae94caa31684d408ea1ea060e0f62961d775ceeab308":"m",
-"3dd5e863e29e1eb3bb497d28df8ad58f455d4b39298d4f5387d010c5ea795b63":"m",
-"82eab451335ca779abb1ce6325da624bfd4444995fae53418a74755a161e836a":"m",
-"610c14c45029f2d59819c2b1238e9fcaf5770c73638740ab79601f9b27dcbd44":"m",
-"da5f7d19a7d3b228b4a1bf797a734d783650558b6e43cdf1d07a063748e69943":"m",
-"658593668597052c340c2c17a40c10454a44550a025440ab9682b9caf995b020":"m",
-"7e40028c1c8c6036a6fc4803836e3890282d01af908d654a9eda3ac65e8dba75":"m",
-"86af7a7e438e6b3a36c74526f32815f83dc70a4cc57cca906dd67354c16f25f1":"m",
-"54c7b855e5477d84f741160a11789846d65926b7fe973777667d4e03bf715cb4":"m",
-"67bb9b9c7fdf60202b34646a34e0c0b43794d5a2d3d1314a3cf75e996f805665":"m",
-"ab53a23ceb9c6e6ce37360a7bd784fc9ed0913c254acc3dfeccf2d31171ae061":"m",
-"25eb4da74d856aad7fcacb20bde36c2918db694555424375f8dca1be19189c71":"m",
-"8fdf666aaa38078f33a284be81a6fe2d27026fefcd8fff8339b5bfe09959397f":"m",
-"d58ad837383cb0f7bc91c40d3d8f15b37aaa0eac504171c15f340f0e1a115af1":"m",
-"949c247dc7235f5ab1102d9631009be9095441f9c3443a4d8197ccd56ea3d798":"m",
-"af32c4fd71f5a7a7a38ee35f94fe95a3df60d8aa6231ff35f3f5352169021d3f":"m",
-"e05128346035d5b0b5fda3fe162033072b46f6b50a0305e142abb310a8a9b9d2":"m",
-"13af4fd806060e1ddb5b691873e80e5625fa061ccde19a0963442af60a7d8dac":"m",
-"e754535d62210dabd2bb5a49933a54abd40cea6826ddf8a816bf3cacdd8f2c5c":"m",
-"6b1ee6c77e25b0a098132725e124d7b4d64d491b0b8263267421d74fcbb18da9":"m",
-"e61990a0b7dd7d708781a36cdf30f7971816e3fc0a7a04546f1d58437afcb6e4":"m",
-"2b60e71ee8cc193c4d2646b6c5885a5b16ba87c83983491442a6fe5810460b00":"m",
-"cae2fbcd3a8149279ed1ee7a93b918634e731ff15376b53c9ffa67972e9ba7af":"m",
-"a44551279de1b8b9514c79d37857de010421fe2e3999e00bfa0141ea66fc6f4a":"m",
-"5fbb21631321a0653a43c60b254f9d77608611ed76ea4d889de0171307c953ed":"m",
-"f863eb688ee28a833f553db63c0e81587e7e5a2a7bb0b4d27ab325164ae16a60":"m",
-"b64e453ca451ffce16431b990f8eaaa4ce56ad3f207230a0ecdc8feba4734335":"m",
-"a500b95809e0e86cd375326235c30ae711fea3cddc259bdfb30cc6a560c361ba":"m",
-"9f9cdb52915cecbcdd8dab06275ae37f83068ae296ade36f02b8f3860e4f8299":"m",
-"7229545dc690d1b62c2691ec5af52d06dafd4c44f7dbfb2f53c111ac88e4dc2f":"m",
-"d9d044845da2b69f727884ce536c1cd95b42721f5ec8c117366826bdb97ad1f4":"m",
-"7594f36dc93943444026008abb5777184e45e08cb83a3bc480d5bbf159b74aa1":"m",
-"04545ba5db125f43cc07f340f75adcc3a2939294f25dbea113ec33c27e344cd3":"m",
-"822eb02052f3eed91fc62ea09b23118537fbdc35ccd783f825f53d5a69635050":"m",
-"1a6c51225c451ae180cac4a811c9d8cb1038b368f35d61d527aa8973d7c6358c":"m",
-"4946f0419e2ad7da92e3b507f0de9b27d981a5a777cd06a474fbf09a6aa99404":"m",
-"6d5e0815b0d3da033e45a8bf8a09fe46c68a4ceb73e2c48042fd8d6d763db5a3":"m",
-"e5c979850c69079a478be761a25cb9a4c40b2506db8ae96137048a81fe3bf06e":"m",
-"97820e04bf2f25b23b9e1ff81bef4a8764437e93671fb52a5826dc6afc33e164":"m",
-"7f1294794f37c69803fc96e25c9427b5a71a0a34c6eb56ebbb21c2bc05f679e2":"m",
-"84ca679680629372ec43144b65aa9b01ca4b6b3fd5a1a75306cde85f0fc3ea28":"m",
-"be8f54865a8a7d71f5d38888d833e5bbc48971a8ebfd23036b528edf3609a812":"m",
-"d9e4d6538246bc15e242dbea9921305ea1154456a5d541c17a0b5d616d7e4f6f":"m",
-"248775dc9bfc5193a40d4eb017df5538cdc7e18ddbdb6946143bb2f1ef72cfb4":"m",
-"23f79d200b21ae1bfd1d962ebc7e8532edfe50fe468afc7a447d17e461966b37":"m",
-"2912893e6ec416d999da0fb4994832bacf1c0c85b1f3fb1f0425dc05e1329060":"m",
-"669cb8e54481be480e965f80a101c6f9fb7c12900020b03ae12216b80ae4821a":"m",
-"5ab913c406a8c6da76ccc2a9f98a75c95d06380e1733fd99eb3dd3e91a7aef27":"m",
-"2a113c99c85009999b08927164cdb44df59ab81f0b158ba86b802ab8f54267aa":"m",
-"4461b8badc228ef3fdacfb98f740864200b1e7e49a7eb351d2322e19b15d0a46":"m",
-"bb3c1d2bd0f37272cc75562bcd7853532bae26b743c994ff1bb8e29f4f2229de":"m",
-"1420439688616e39419f0dbb903af9418bfb18a92e2d005a2306c3b6abbed280":"m",
-"4d7a38f85052e727c00475c15cf1d66dd5b65e0a2e61e9fca78a7bf076dacb47":"m",
-"cc762c86e2c86c3185d248c68aa872826abbd1ad42cfc716e1b60b1babb31847":"m",
-"f43ac508fe86235149bd4e79bf2e110615437f8a1ebee900bc01d8003a456c1d":"m",
-"3436edda201e296cf3efcc0d700e6105a22975f3632adf198ab2562c9360a665":"m",
-"f2a08f142a0513598fc8736b366a6590209f6e258d4cc8400fac3c73070081ba":"m",
-"18374e09ba835ca70aa0344dc8a7779153bcf3302ccc3297ce4ed2f651ac83cf":"m",
-"d7a6e3b9f17efff94397b89fca5636eddf1da6d446cf3ccb05f6772fa825fbf4":"m",
-"7105cdf0a4ad103dcad896e61bc2ab3d58dfdb8d529237807cd97a66292f950d":"m",
-"1bc9e9e3b4477abc383beffb488965fd6ac3679c46fa462b78f3eb9f3d23f66d":"m",
-"87b25971ca548adaba76438bea20388cea7272946b1669612c4d973d335ed96d":"m",
-"c4f59ec0a8591a7ec950269f58f00c6078528fb0bd9fe153b8e6baab6191025d":"m",
-"df96fabc0c33b393795ea98bb0470aaba8ceda3dafd938a1944dbf9d772a517d":"m",
-"2a64b7feebbd9ef99f5f9cd083d58ecad7113939029b87ee3a9689384db3ed11":"m",
-"fa094c4ffd5a4a40e0870b96331e860a198e0a7e20006f2396bdf41b198efca8":"m",
-"73caf34e1e2f81529b7e77dfb2122f760604491e98c5365b634ceecd039f879c":"m",
-"05d4ffb317a9c4893eb9d0c14646eca0ece4e3c9f80f5edfb7883f6dff5f1077":"m",
-"a7868ee908d782a656b6fd6b693237d946396de20392df39e816b0f542c5ccdc":"m",
-"849aa884db0843ae0bac036b27b4ce8afdd53f21ecc28e910538ef0923eede72":"m",
-"40625d15e573ffe80cd1f0d464ae6e58b82fcc22be53e80c1753984e9fb0b771":"m",
-"9550f12eed7225e27ea2ad66974270611fc75385b43775abd01a2ffb3c129d81":"m",
-"dcd142716a4ea66431a451ebbdae8f74a52167082f608d1f1386a118809f169c":"m",
-"8e326cec434abe60d808ca843a46aa67f0bd28770931591a28a09da106db4a71":"m",
-"71365267129d21b1c3c42eb6ec1b22b3f79948a1b20e018bbd4ad2b40c085890":"m",
-"8a4ad8a26fb3a72280b8d3baf4000f7eb6bc276c079a10c73ca594a4950a969d":"m",
-"2ba06ccfc4ff06e11ef37341936cf1a5f52732cdb3104264759d3a064f83dc0a":"m",
-"7f0c67e76a3c0fadd1330a5795e2cdc1f32bd834a4cb34813d01ba399abdf773":"m",
-"6dfdb8fd7295e09f818d4d4cd75a706f366a24fd9f19bf2ba28094a04680e7eb":"m",
-"3659e7ab0d903824ac498c4cefc8044b810e138d0a219e9ef4c7777c2d9b2069":"m",
-"0478c4b3f2defae39e899e418265efa209a1a7c6007c5fe662aa01fbd8aaa0d7":"m",
-"08f6db660c3ba65222b72bcf5ca6185b835cee4499aeae528d4c58c9ca19a473":"m",
-"278ddcc4de752b7fae8ce2d10d19899cfe20c00f2d0b14bd724f3f98da3d213d":"m",
-"9c6bfaee995e07574c0114a8abc11e59e939b9f6e04da3cbee55499a3fca60c3":"m",
-"af95162bcd62f17fb704911d1b142549d18302f7d1ececa4466ed31daecc4c8f":"m",
-"cf119777066e02d0633cfdfb2bd8133addf9a0c5178567597ea3f7105c49252a":"m",
-"0a5881a4ac04e65e06c0bbefe572f5df06ce268674e579cd1023bec22cad14c2":"m",
-"49b48c311808422cd5cd5783f22a9b9abd127d6d0f419858d0208b6b62079495":"m",
-"f0e3bdf1daae5eb0ccb45407c06b5523370cd9b4afc26f2c08aa43963c872783":"m",
-"e9098cd3c3a33c8ce41f4a0151a4989a4f3f3eea088eea93934506cb14826d2f":"m",
-"3c12b285a44cadb99313fd00825aa7eb81219488ea82b395a4f07b9281053595":"m",
-"9a5ed48de886f83caef16939e66045813db4645ac82e52918c9ac8c72f415e4e":"m",
-"9a6d130171bf2cd73026f1039844839cce4261b1c1a4960af7ae748ca638c864":"m",
-"c99e9e4226c2b4203c2e67b6394dd40879cf4b26d14735273aa8984782b01001":"m",
-"8e207d0b74a2bf064b2e386f25d3aa81de6d4091b8164b5b846cc77b73d11709":"m",
-"922d20c8c1207cc20bf451bfd858880018c15e3948d4b2234fd49e6e395c8f51":"m",
-"51c44c9a014cd78133982fed71e4f740cb2332b2fc1b21c6ba037b7b5538d9f1":"m",
-"591d329e068dbeb81296c1d0ab17c5e6e1df283c12be2d8069f138e1fd72edfc":"m",
-"04b23f3830f92599902d1f7385f3a5337738a40f7a3d95baf5008804ee88d30a":"m",
-"4fd3fa6709eaa52afc5564844b47fe669a1bbf40586828f2543a3bf945bf1d04":"m",
-"9ac8db421115e7cf1159310a62457ab85373630927ffbf9b525daf0b44fa41c4":"m",
-"8a7551a0bc72c093fa979e4c2dfcd4f9ece8c46d01d9fdba2f0cb9269e0f9ecf":"m",
-"ffa71c6db8191b9b92f20a86fe712a47dbe3e1cc47b57df6d5290758d3a5ebab":"m",
-"ff682e26afd3ad2383027b7273a46837f0ccffbd46170931a0e184182ffa0dd8":"m",
-"5feacb039e401e6a401dafc5e6b3a84aae12cedfed8dec237b246233b50b9009":"m",
-"ebc289c449ae1fb4c08a6a01e84ec1ed94412389a0e3a8ffe671ae505925af5f":"m",
-"5d110039100a308a6a20120c740df0f23d2677177b08e771f371b2638e660fc6":"m",
-"024edd68ea3fda4d05d0a00850f40bac2ff39eb77071613891d653d220365baf":"m",
-"1432e4a0fbf876cca09006508de53f9f7827c1f0be8f8ecaf5690379a3611ca3":"m",
-"cdf6fb1571b331711bf223f1ff89b19bb5a5458928359d3a55cb214614e83092":"m",
-"52147346694de6f67abafd014c4ac5e1c0cc420fba8940c707c3da1486c74522":"m",
-"f284ee656eda9eba186c48749ed3b02dd2f3869d4d34ef2614a8e7a204287515":"m",
-"24f2aa0b88a54f72de0f6c52a5a415348251904db870e56e4c5168e73e3cd46a":"m",
-"d55f7eb00240921f026532e3a6e66d0fde98631825da02f8ec70cc75f452d258":"m",
-"b6c82d45a98ae3873e7055e4c4bc8f83ef215e211158e6a89693309a30fc3ccb":"m",
-"b2ca30953959ef78c096d45b6cf6da2c1960f1ceff134b37d36b2c41619840bb":"m",
-"c58006a972d6bf82a7bf23a785332bc2b4ed16457138aa3e44be3eae82b30240":"m",
-"f3557cfc40074c0876e9ec283453a76859e404835675cdd5f2cc1ebad2eaf1d7":"m",
-"9d3568d5fca2128771ea89e395924bd61ddeaf289de0c0a3bcee28cd59691a55":"m",
-"16937cfb6d7b731526abea597f080f8181e05ea6a1230d832daea437a10b6970":"m",
-"b579cf4346be3acfa60fc957cb6bc4684478b3175954a486d1ea122378f9e387":"m",
-"c90f603d7e01ebb256269f5289af43af074b62f8fe7ede5c173a6f2fbc91fe4b":"m",
-"e56190e07a6ef7202f74c8d59450d65f0cea7722e2644976566f51ab60277aee":"m",
-"f01c48e1cf38d01771245cec3f1cee227dea8e4bfb6f4cdebb0f8c6ec17fd3ab":"m",
-"85447ebe64e70fc21ef9661e79791dca58e63fa79c01008611431a9b5eb39c0a":"m",
-"b6fa8fc222512a0859d5853ee90178fe733dcd9927b55b726d73e4d46ef00b5f":"m",
-"0fb5975e3367dc5999e1545b5893e20d2a1689550777d71ea5412780aff7584b":"m",
-"811e375b3094d8402674913816b1cd651c3d72d8308b94bff5faaef5fc1d6076":"m",
-"6b998cf5c8eb06c099f48126e2a4281b2f2f7851a5caac20b48743ebb1091bba":"m",
-"a6a3c631d95f70432a64e1e376ca38f516512ed6778f4fd90b6068495d6c0b8b":"m",
-"296489db818d95499bfaa7b2cca688f021fc6d6f539bd853f52f0b08a950dd18":"m",
-"7bbd02424d1b0d4f915ac23adaa1c0f0459d8044cf5e7eb83b3f70a35ea2843b":"m",
-"6e494783d92d43450dbb0baee232663a805431c7993668acd1147a6b845a1eb4":"m",
-"f2b6b46f00d37cf64d14fe8a81856e3ba9e66397da59f4cdc1b16556fda0e41a":"m",
-"5ce618f291e6f9f0c185f04e8bc7d67254f05a09c3209f433a15b29e3b07e922":"m",
-"32fc1e5460469958efef46d885c1360850dc0a5190e7cfcac513f968e60114de":"m",
-"413fe83214568a4ead697c455334a419e30a43a847b48973453b25fc5d92592e":"m",
-"c07952374ed9f0a784c87fcf66b0e880fea43e7bfbe66a0c00037ed4e1c51abd":"m",
-"91a28016d922795a05e2ea5c9b0151f91c25c5bf2862d89b9f8f61aca42ee903":"m",
-"ea3eae3b5549507ad395ae789e34e4599c8d9468273c62b9a36feea4ad1dd77e":"m",
-"26d4745633fd8e630623c8dd06ca6c369f22f61811cfd8b4071b074c81b63132":"m",
-"f5588dbeeb6c8049751a4297d8e4d7b49e2025bcac2c22dc160574745b9b620e":"m",
-"f8bfe3389927a163b222f958a6391eb05b93b88db775596293135ae66260b81c":"m",
-"11d792dd776fe284b466409cf4c84931d50ff553bf0d39548f3c925525e3fd00":"m",
-"fd993f698f10f03eb65b76b99a16a64b8628b86995b1c2983196ba62ec4a5614":"m",
-"99c523eadb12bdb62860da837525800bc457277990847dfa5176d5cc67f43619":"m",
-"72ee877231a05884e176b5c605bdf4b78106b4757db191c728e83a43e33cee7e":"m",
-"8b8bb4f0db251c155aa84d81cd95837aa467e2bf3f0601e3896a729d8fd06eab":"m",
-"de62814abc0dac24e277483a2ef25b3428ea250de51e0417ff0a01e8bc109caa":"m",
-"0e85fe6cc5a937c36d0e42067e8d31110e3ea89c2cd40386ede28907f87a7c3c":"m",
-"003fecf8f081c2dd3cd4e44c79018990c953f03d25583e1a75935e6703bb40cf":"m",
-"b3b3bbda622f646fc8663bab7634d63188052d4fbc8fa7f4efed3feb93df38cb":"m",
-"fc09c32635e2977b571813d4b2de63287bd2704ade21768a0ccbeae23d834f19":"m",
-"715c86b072ae9eaca55becb4a7fd0c0917a28bd51024b5594c0d69adeed61f6b":"m",
-"b61c7dd1697934750cc4297f362bb9ee5a4d38bb9516a89c64e7109619e06363":"m",
-"178dd1979070e6ba6fd8a70eece70b69a4ed4b57d4ac87bfda63daf26adfb598":"m",
-"fa064056b588244487cae5716ca051f3b4b9f8bf01dd59d2b71664343d452ca2":"m",
-"6eca216537c82a713312142a8404437b07bffcf54f8322779f78f45776ed8cd9":"m",
-"e6f57a7f83b40398aa972a1020a90ef3b65fb7156989ddb5c07b811403638902":"m",
-"006cd1db753d986caf21a6c677b1b732ebcb4dc126098e11e9b78e0bf0d9b15e":"m",
-"72dcc94d5877d71dd4ce44de4ef6ef0f6a1a9d2e83913f65143b256d7d68480f":"m",
-"3452544342243bd406c34024e79592a411dae9c9b38dc9a97d8283c64573e290":"m",
-"7a210fd60af17c8c1ff3ae736bc4d63b738b56a9c0956d95bc5874fe08ba7b98":"m",
-"f9dc0e3d38764db113906267c7a37a576a1a7e557c2e51b4b3b1536944c598f1":"m",
-"5e0c3f6830e6a915f358ba0657a4cde784b0e889b5b6dc0069715d2abe7b981a":"m",
-"eb76eac834cfa84b33cb8ea8c33dad63ad5d37d83d388b4192c32cd49c3c9061":"m",
-"e001ec2d2eba32ea86ef4305da24cc7dee1697e616602160416cac863b443076":"m",
-"785dd903558ffc32b2c8e1ed4a04e59a7cfdeedd471fea478e038db90101de0d":"m",
-"7ed5d77d67c3361a27ccfae0aff862b2daeca950f24eab45519d091bba8888ea":"m",
-"6769158a12b63840542c39028712313b4739a802bcc91ab262ae2b4bfb48b78d":"m",
-"62e1936bee1a534bea1f4fe61e7f85c767f7ba4c803752a013c0f3fddaa02894":"m",
-"bc0da658f488562649d156665dddac0f1764c4064ee0dee8e1adab192e24db2b":"m",
-"df9fe51edc8e53c0b89dbfbdc66c64aabab7e0058de36ff74eaa2a7a8471b3e8":"m",
-"7e288e7dbb6821bfaa26edc9e16a08921bc0c4b466697c6077f2bb677ab3164a":"m",
-"697f97e962b39d2e8f0944c0e20415e4a1cee6dd005f066e0e2a34805f2a8580":"m",
-"bb370461fd4cc1bd7e399f76c43d844cf1bc8888a34a0d024ff78fdbc451a3c9":"m",
-"8b2f9f16be900a8ade9002e6a1de1b666e62ad363ed5b9016171a30b01e6e4f3":"m",
-"e703f7c42fa1a96aaa22387dd59d120a727f353aa9f114cd0e104c0371a5b74b":"m",
-"ee4b54c66d02b8434926a77c2747e51e654ce9921a9afc6432dbe7b754eeb63d":"m",
-"5fce0d9e34b395737e9c9fdd0114b0514c4c2945a296eaa355e14839023755dd":"m",
-"c1cf086d09d02cbf3661d4d7ded5cae13832206fe3b11e4cba62f47d66d83cd2":"m",
-"40300b03fd8a840178b5b1735f50f92d2227f965348b8c5d023ea9cde203ce15":"m",
-"5ad3a5bb1452964b77da7c876e66ac4ef3625772ade0d4918621fafe7028a4cb":"m",
-"73da5c56e02df8b5506c78ff5f849a7efcc117fb06cf0d2767aabaac839d049a":"l",
-"bc1b2838b8b5255b3c8a5c1bbea6ba7009ae7c67292f826da1fe51476437e9c1":"l",
-"67c947523479f7b302ad1dd54852072a52e0832fe369a27e77eeaeb2fb5e15d2":"l",
-"5e76c107962ee1c82ab43caa85ad6bed1543f6b1abc0cb0591c354650d73cf96":"l",
-"7c73963ff96e6fee2a16414729d1af3d294ebd9651680ca605c7a074d45f602e":"l",
-"b1a9ddeec6d8c191c9f37945856a32d32efa2e983454f7f048735c97f27e4359":"l",
-"13d7392763c946f7731db3ad8d542ba2a1a2a0ed222afe5607b5629493f58271":"l",
-"04b0fea19916beff868f34e695db3fd0affb0c2d911a4f8fe3fe2c3268810d46":"l",
-"cad77fed76a36f76ee87661a96fc5ee6be76b99cf636252fbc17d97cfe049769":"l",
-"8bf24e95185291a8ae2e5e0be7181a0e06cda75a1296b9217de779091defcbdf":"l",
-"14d19e7c909106995c9bb3c9e634ef7fa60b9d6c4215a8f764b29477b156062d":"l",
-"4a44cc4dbc1ba1d0f0553f586760b7d791ae669dd18cb50506903af84b69c2c9":"l",
-"c3500c89adf46b8decd4aaddd265b4a186bbcce3fb1d98b3fa627370354df7ee":"l",
-"ce3d43ce77967db799e112499158de135919256c3bd30b9154ee8188bf8d9f39":"l",
-"f2df66edd8ede6694f30f46b8d06426d1bf968d7374ea823ece32d4678225c07":"l",
-"e0807c55d1a4f0ab8d18eecd160c04d98f7374c1b009eb01fd480b372f615ecb":"l",
-"0bd27bc27cfd6e851e29710afe90c2d84c801cf641a8f41e49be079593362bff":"l",
-"63742950fcb65300de57c449c410f38ff6d8ee9ad63650a78e48ac45f5fd8681":"l",
-"9c1de3a2b4f225d81f7c6bb3d58626cdbf252344a41eafe7cead3e0b21cac699":"l",
-"e495f240129b9aa7c880bbe4d87e5001d5b9dc3692e9623ce953efc5845380ab":"l",
-"e4571aa93def649cdebaa18feeb723ca68cb50c1a45d9abcfd5ef7b51d9c0cc2":"l",
-"fa70da0116c8b0fa205e8283521b52125fa5f3fd0ce6521f5ba41f03da2d57df":"l",
-"5678533c03a7dd0a26ff753ef7c431b20cb72e2d77b3cdbd612628112803fb84":"l",
-"9fc82559c7e1cf945c6d442cd88b4dab1f55b1121264cef238e98af6e81fa50d":"l",
-"40f3394409e5b9efbfb475c837a96fc13d4df670cf1a83ce60f633d884a4e546":"l",
-"6d6a71e90ffc9929cd24d873a94a63d66db50da9771ed8dd46aeff817a50d6dc":"l",
-"21aa9f3a711878b81206772436771842852ea6238cee3adea6bf7fa22412aa4b":"l",
-"007ffc68751372159404cfa62202361d33ad5a10489226c38fbbb95e8f04c91b":"l",
-"841bd734f3b7cadd704bf4580539342d843004aa3487e92db1b8ac77c9edecdb":"l",
-"9f60ffc87568d99d7910f03ea3d2a898e0f11928015aa69f954c80aef53911c7":"l",
-"672b77b17288afef6aee38738f013ada163875b95b237b8f69d1b4e9543a98a3":"l",
-"88ba0150a3e49c6a5f3d8d0d6be7a6ff570aba0c97dbf4900ab6ff2e2a01f69a":"l",
-"732ea6815ca2f73be94bb0ea3c3fb35e12f62a5577e00b1b399b5a7052bb9973":"l",
-"b5a5987c7700f8acda6dc8f18506daa376475fd63c191275e9f1f451ed2b0bf1":"l",
-"aaee7b685816e414347945eb082a33d63cf1c3b6454b30eb13cc0561077e0ba7":"l",
-"9cc58b6980364db24ff49e94f3a73f51ad89439c0c0ec971d75ce47ae8e46f3f":"l",
-"a8d30f932bbf74c3078a95cd64f32281099dfbc9e492ec3d8b295911d2c0505b":"l",
-"f3f01f3934cf69143390ccf578478259a5eb08aacc4c085847eddc044ff49024":"l",
-"719b7c30160000f4e053ed10dca4bd0dc8f1b10721d9304db8b1ee3b92c2768e":"l",
-"89de14e1268f68de14d5bc35773af544929a5fadfb736f70491c236ed525d19b":"l",
-"b0c3ef699db57260dea47806747fd30d5f3afac8f97b4ca54fa1ed9ecbc8fdb2":"l",
-"7b2469a8efb57118064fdb37e9026becd3c5699ecc4feeb980568c2c7a031b54":"l",
-"4b25d16b2166e9687e341745ca4c67d619c3e5a69784d356ce70075d0af3aaad":"l",
-"a837a80d3895659034e22b19102d1acd51d7feb25be97014afecd7c48c70089f":"l",
-"fb8557f805a8f7e45a676eaf6fc771a8fb79eded3f03dba85499ee752e63b77f":"l",
-"fe0178f213b56ff41322181ac78664b1e01b23fb266c75143d7cf4bc2ad3cf78":"l",
-"46c2b2fb56960bf460190ac2148113d0fd625fdae03348d115120dc62b2229a1":"l",
-"7e34b5ffc88d543b7bbf88bd8153ac747aadebdf4cff171b0dbea3fdbc441928":"l",
-"cb9aa2224d2d97cc157c0c7f00276568b9faff179a3aae72eccadbb484106c6a":"l",
-"26f3592bfcabd67626f1ebac30de7b18ecfc3a35b3dddece285ea868134aa0bb":"l",
-"316c835df8351a78eb2781dd772268dbea77879419f8698d66682c3a5af66974":"l",
-"ac852d1ad7731fdb81aef2a5b6ec171babd7ccbced0b348a5fb0dee9311bc5fa":"l",
-"3f787ff008f3d39f650170a9e4fe6743d002190df0a634a64e479719c4d42464":"l",
-"2a623d5d5a90316a25d2a0e2ffedcaedd3fc46baef49764cc122f1a6534ec1e0":"l",
-"56832b7881654f43434c139310a477d79f45cb834c8344bcd9b1f923d06bd013":"l",
-"2dd9085a7c25828af6f69044d46385c7015e13d312b16b76fe4a356f5d31f399":"l",
-"4ea350cb2c5b5a2208fcbbe693aced859205eb92faadf4e55a39877ea8bc09a6":"l",
-"c3520c2ddd0bad616eeb8dd62f8f2dfa09d2d23fdce764d6cf251544a7ed96bb":"l",
-"063a0d3acd6d012f0cf70d67df6bd5868e625f7500f379aba8194eff76ddc015":"l",
-"ef015652183ac2d6e68638bda61a44aa4f8fbeaa1a10d5420c412fc05dda92ea":"l",
-"f0fedc3d9b92b09893bf68efec0a4158bcf698a2b5a8386a1245b67146f0e5d9":"l",
-"e74f016b0ef932b8d04a2e6a92bed95aa8076262801c68034fecf78e680da671":"l",
-"8908c94abb7a05c774f810415d3934ae5120a514b80e1bad7efcb96845858922":"l",
-"6cfd07cc0a3a4a0423ae5f8dd15131e8c80b4c198b053f098d68177554c69060":"l",
-"0f1669ab614d8e6be0c74859a65a16210e3fedc85a649959d8dea3d6d4dd2725":"l",
-"2b5e54fb4528f509e1ee282d8bc9e5e6faaf08c5d13eeafc9d2b31513fc115b5":"l",
-"872600f2624cee0cda61e50f3ebc1d9198495d7e80344a754ed5ad130ffd1378":"l",
-"54d1d128204622c985d0f68f683c683a7bde5341cbc8519f9d7b66f4cf9f6e88":"l",
-"2a9762e59ee8c2375b64b4504e34830bb9269460aa60a710ff40c47608ec4d8a":"l",
-"ec75f2e5cde2706e6474241774b829c9c8ccd60836b50946d5d3b53c3c246dca":"l",
-"201dc73bafe516cb7c7e3b2ee57860b0ba0f47c395f9e9252417308964a4b974":"l",
-"3cf66aa64837b2f2cf56f634d0203c27bd1bacfda5e250cfcb1210bc99f63a27":"l",
-"83aeadb9ab901be34d155099594d6f868ef661948217974c25ba8ab8748bfb9b":"l",
-"7652eff41da8172776d7a3d93b51aa1344fdffdeb7ab4838e0e3ea27e0c40fcd":"l",
-"b2b8e630619af1ef9b06b83b881ff2e0def7ab90317ac87e678e1c5f0534357b":"l",
-"aa065f57ef6ef190fb43720587b67a2a4eae4569f78fa2e3f272c7c4172b7074":"l",
-"1f8088fc9ac1212f9eb3ccb17debcd03795db8a0f6273338854491ea5b367a4c":"l",
-"21f9c690c8ec2a00a916360915124001752aa58d7bdb8784231aa8df70318afc":"l",
-"ca935f582bba121e90f6d63b2a64a4131bb5c1db007487a19715b63215c474ab":"l",
-"9864d4cbeb2f7cc12823d3c35e7717fc278fe24d83509abe5bb1f0855b3acf93":"l",
-"cbabd06fe93e4ace275e8ac4ed574e2eed9f07a1f89a9c5c31078d464034ef3f":"l",
-"87f27cfbdbb7f4432e78a318536bd4a85e26790206df9f5432341e98dd163cd5":"l",
-"1eb0635db2d88f24841cca868e962467a75e244c2c902d64212fc39c83c10efe":"l",
-"1eecf0f7b564c929a628aebada6171b90ad6f2c506a057c2e7456521414eddd6":"l",
-"f1a0ff298b74faf988b5c52d50d5ac0bb2880dc0de60dcf956efd4fc77eb06d5":"l",
-"e4f9a41df4d694f92ab971ce1b5944db59f4bb5fb0c42dfa155f721167dd558b":"l",
-"eb93ea8140831adde090874e2041cd4b114c99435500a8eeb2bc7defca5bb422":"l",
-"73f636deb8f293e8afcc33b7c0fdfadab1fa856b17f71781c7df3295c2c83200":"l",
-"6a5d821b0ea682fb1f366d84fd872ffc1e1ec5bc5b8593813a1048a126b03e70":"l",
-"9925d82a58e337d99695bb27f988b5a2a568546b0a35b38faaebf768b4322788":"l",
-"918a10927b510601a0a74dc1ea99d3668a1a2cfb5f2fca47b2158601c0827091":"l",
-"ab855492f0cbab1b7f0cfdc21152af637e4c6463f4e5d159a49992dea93b141f":"l",
-"968d4cab2f98c01d09be5d8a5134069d9b54e2a111cc0c96642b150664aec179":"l",
-"3d718220bdd9e2ee3f3e5a9ae3276097ebc8bb58d7db0d1029194cc5970a5a11":"l",
-"1e2cb488e420d125cb5ed7dc0aaa231c62d73acc312e240f2ba9cd2ff62dd859":"l",
-"dcaedd3cfbd63bb1fed7ef58b04e22bf1f50041aa2d653d1de5d15c944b80804":"l",
-"7edb00a119ab53e79cbcadb1b3c3a74ee5e4556e73eaccbbbcc5ddb368672f95":"l",
-"b338124c89f46c2343bcbb9e27db9bc27722f218f1fa8f36c5cc452aee0eef16":"l",
-"1100b2f5768d277086d20c8e092bc288d3f1ec0cd65b78b4025d31b0df28bd83":"l",
-"28a31c7e34eaafe0f122e2c0cb5a8b755aa6ddd064a67176dcbeef74a76c6728":"l",
+// ===== ضع هنا رابط الـ Worker بعد ما تنشره (README) =====
+const API = 'https://kz-license.YOUR-NAME.workers.dev';
+// =========================================================
+const $ = id => document.getElementById(id);
+const WASM = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm';
+const ERR = {
+  invalid: 'الكود غير صحيح.',
+  used: 'هذا الكود مستخدم على جهاز ثاني. كل كود لجهاز واحد فقط.',
+  expired: 'انتهى اشتراك هذا الكود.',
+  revoked: 'تم إيقاف هذا الكود.',
+  too_many: 'محاولات كثيرة. جرّب بعد ساعة.',
+  bad_request: 'اكتب الكود كامل.',
+  network: 'ما قدرت أتصل. تأكد من النت وجرّب مرة ثانية.',
+  server: 'صار خطأ في الخادم. جرّب بعد شوي.'
 };
-const $=id=>document.getElementById(id);
-const HINTS=["يضاعف توقيت الفيديو بدون إعادة ترميز.","يحافظ على الجودة وHDR كما هي. صوّر أو صدّر الفيديو 60 إطار."];
-let mode=0,url;
-const setMode=m=>{mode=m;$("m1").setAttribute("aria-pressed",!m);$("m2").setAttribute("aria-pressed",!!m);$("hint").textContent=HINTS[m];$("save").hidden=true;$("status").textContent=""};
-$("m1").onclick=()=>setMode(0);$("m2").onclick=()=>setMode(1);setMode(0);
-const store=(k,v)=>{try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch{return null}};
-$("key").value=store("kzKey")||"";
-async function check(){
-  const key=$("key").value.trim().toUpperCase();
-  const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(key))),b=>b.toString(16).padStart(2,"0")).join("");
-  const plan=CODES[hash];
-  if(!plan)throw Error("الكود غير صحيح");
-  let until="مدى الحياة";
-  if(plan==="m"){
-    const k="kzStart-"+hash.slice(0,16),start=Number(store(k))||Date.now();store(k,String(start));
-    const end=start+30*864e5;
-    if(Date.now()>end)throw Error("انتهى الاشتراك");
-    until="ينتهي "+new Date(end).toISOString().slice(0,10);
-  }
-  $("sub").textContent="اشتراكك: "+until;
-  store("kzKey",key);
-}
-$("activate").onclick=async()=>{try{await check()}catch(e){$("sub").textContent=e.message}};
-if($("key").value)$("activate").onclick();
-$("file").onchange=()=>{const f=$("file").files[0];$("name").textContent=f?f.name:"اختر الفيديو";$("go").disabled=!f;$("save").hidden=true;$("status").textContent=""};
-$("go").onclick=async()=>{
-  const f=$("file").files[0];$("go").disabled=true;$("save").hidden=true;$("status").textContent="جاري المعالجة...";
-  try{
-    await check();
-    const out=(mode?patch:fps60)(new Uint8Array(await f.arrayBuffer()));
-    if(url)URL.revokeObjectURL(url);
-    url=URL.createObjectURL(new Blob([out],{type:"video/mp4"}));
-    $("save").href=url;$("save").download=f.name.replace(/\.\w+$/,"")+(mode?"_HDR60":"_60fps")+".mp4";
-    $("save").hidden=false;$("status").textContent="تم ✅";
-  }catch(e){$("status").textContent="فشلت المعالجة: "+e.message}
-  $("go").disabled=false;
+const DESC = {
+  fps60: 'يعدّل توقيت الفريمات داخل الملف بدون إعادة ترميز. لا يضيف فريمات جديدة.',
+  audio: 'يعدّل مسار الصوت داخل الملف، والصورة تبقى بدون تغيير. يفضّل MP4 بصوت AAC.',
+  qt: 'يعيد تغليف الملف بصيغة QuickTime مع صوت 48kHz. الصورة تبقى بدون إعادة ترميز.'
 };
+
+let deviceId = localStorage.getItem('kz_device');
+if (!deviceId) { deviceId = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/[^A-Za-z0-9-]/g, '').padEnd(32, '0'); localStorage.setItem('kz_device', deviceId); }
+let token = localStorage.getItem('kz_token') || '';
+let method = 'fps60', input, output, methods = null;
+
+async function api(path, body) {
+  let r;
+  try { r = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
+  catch { return { ok: false, error: 'network' }; }
+  return r.headers.get('content-type')?.includes('json') ? r.json().catch(() => ({ ok: false, error: 'server' })) : r;
+}
+
+function showGate(message) {
+  token = ''; methods = null; localStorage.removeItem('kz_token');
+  $('boot').hidden = true; $('app').hidden = true; $('gate').hidden = false;
+  $('gmsg').textContent = message || '';
+}
+function showApp(info) {
+  $('boot').hidden = true; $('gate').hidden = true; $('app').hidden = false;
+  if (info.type === 'lifetime' || !info.expiresAt) $('plan').textContent = 'اشتراكك: مدى الحياة';
+  else {
+    const days = Math.max(0, Math.ceil((info.expiresAt - Date.now()) / 86400000));
+    $('plan').textContent = 'اشتراكك: شهري، باقي ' + days + ' يوم';
+  }
+  $('mdesc').textContent = DESC[method];
+}
+
+async function start() {
+  if (!token) return showGate();
+  const j = await api('/verify', { token, deviceId });
+  if (j.ok) return showApp(j);
+  if (j.error === 'network' || j.error === 'server') {
+    $('boot').hidden = false; $('boot').textContent = ERR[j.error];
+    return;
+  }
+  showGate(ERR[j.error] || ERR.invalid);
+}
+
+$('activate').onclick = async () => {
+  const code = $('code').value.trim();
+  if (!code) { $('gmsg').textContent = ERR.bad_request; return; }
+  $('activate').disabled = true; $('gmsg').textContent = 'جاري التفعيل...';
+  const j = await api('/activate', { code, deviceId });
+  $('activate').disabled = false;
+  if (j.ok) { token = j.token; localStorage.setItem('kz_token', token); $('gmsg').textContent = ''; showApp(j); }
+  else $('gmsg').textContent = ERR[j.error] || ERR.invalid;
+};
+$('code').onkeydown = e => { if (e.key === 'Enter') $('activate').click(); };
+
+document.querySelectorAll('.m').forEach(b => b.onclick = () => {
+  method = b.dataset.m;
+  document.querySelectorAll('.m').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $('mdesc').textContent = DESC[method];
+});
+
+$('file').onchange = e => {
+  input = e.target.files[0];
+  output = null;
+  $('save').hidden = true;
+  $('run').disabled = !input;
+  $('name').textContent = input ? input.name : 'اختر الفيديو';
+  $('msg').textContent = '';
+};
+
+async function loadMethods() {
+  if (methods) return methods;
+  let r;
+  try { r = await fetch(API + '/methods', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, deviceId }) }); }
+  catch { throw { auth: false, error: 'network' }; }
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw { auth: r.status !== 500, error: j.error || 'server' }; }
+  methods = new Function('return ' + await r.text())();
+  return methods;
+}
+
+$('run').onclick = async () => {
+  $('run').disabled = $('file').disabled = true;
+  $('save').hidden = true;
+  let ff = null;
+  try {
+    $('msg').textContent = 'جاري التحقق من الاشتراك...';
+    const m = await loadMethods();
+    const ctx = {
+      input,
+      msg: t => { $('msg').textContent = t; },
+      loadFF: async () => {
+        $('msg').textContent = 'جاري تحميل المحرك (أول مرة تأخذ وقت)...';
+        ff = new FFmpegWASM.FFmpeg();
+        await ff.load({ coreURL: new URL('ffmpeg-core.js', location.href).href, wasmURL: WASM });
+        return ff;
+      }
+    };
+    output = await m[method](ctx);
+    $('save').hidden = false;
+    $('msg').textContent = 'خلصت. اضغط حفظ الفيديو.';
+  } catch (err) {
+    console.error(err);
+    if (err && err.auth) showGate(ERR[err.error] || ERR.invalid);
+    else if (err && err.error === 'network') $('msg').textContent = ERR.network;
+    else if (err && err.message === 'NOAUDIO') $('msg').textContent = 'الفيديو لازم يكون فيه صوت لهذي الطريقة.';
+    else $('msg').textContent = 'ما تمت المعالجة. تأكد من النت، أو جرب فيديو أصغر بصيغة MP4.';
+  } finally {
+    if (ff) ff.terminate();
+    $('run').disabled = $('file').disabled = false;
+  }
+};
+
+$('save').onclick = async () => {
+  if (navigator.canShare && navigator.canShare({ files: [output] })) {
+    try { await navigator.share({ files: [output] }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(output);
+  a.download = output.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+};
+
+start();
 </script>
 </body>
 </html>
