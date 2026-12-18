@@ -10,7 +10,7 @@
 
   const CONFIG = {
     storeUrl: "https://mrkinzw.github.io/60FPS_Both/",
-    cssUrl: "./kinzw.css?v=4",
+    cssUrl: "./kinzw.css?v=5",
     brand1: "Kinzw",
     brand2: "Quality",
     tagline: "متجر الجودة · كل شي عندنا بأعلى مستوى",
