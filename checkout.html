@@ -3,14 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الدفع | Kinzw Quality</title>
+  <title>إتمام الطلب | Kinzw Quality</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M60 6l44 24v60L60 114 16 90V30z' fill='%230c0406' stroke='%23ff2a45' stroke-width='6'/%3E%3Cpath d='M44 34h11v21l23-21h14L68 58l25 28H78L55 61v25H44z' fill='%23ff2a45'/%3E%3Cpath d='M30 96h60' stroke='%23ffb347' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="https://cdn.moyasar.com/mpf/1.14.0/moyasar.css" />
-  <script src="https://cdn.moyasar.com/mpf/1.14.0/moyasar.js"></script>
 
   <style>
     :root {
@@ -81,7 +78,7 @@
     .kz-field label { display: block; font-size: 0.84rem; margin-bottom: 6px; color: var(--kz-cream); }
     .kz-field input {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 12px;
       border: 1px solid var(--kz-border);
       background: #0c0406;
@@ -92,31 +89,44 @@
     }
     .kz-field input:focus { border-color: var(--kz-gold); }
 
-    .mysr-form {
-      background: rgba(12, 4, 6, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 14px;
+    .kz-pay-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 13px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(135deg, var(--kz-red), var(--kz-red-2));
+      border: 1px solid var(--kz-border);
+      box-shadow: 0 8px 24px rgba(255, 42, 69, 0.25);
     }
 
-    .mysr-form-input {
-      background: #0c0406 !important;
-      color: #fff !important;
-      border: 1px solid rgba(255, 42, 69, 0.38) !important;
-      border-radius: 10px !important;
+    .kz-plans-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
     }
 
-    .mysr-form-label {
-      color: var(--kz-cream) !important;
-      font-family: "Cairo", system-ui, sans-serif !important;
+    .kz-switch-btn {
+      display: block;
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--kz-cream);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .mysr-form-button {
-      background: linear-gradient(135deg, var(--kz-red), var(--kz-red-2)) !important;
-      color: #fff !important;
-      border-radius: 12px !important;
-      font-family: "Cairo", system-ui, sans-serif !important;
-      font-weight: 800 !important;
+    .kz-switch-btn.active {
+      border-color: var(--kz-gold);
+      color: var(--kz-gold);
     }
 
     .kz-wa-confirm {
@@ -133,6 +143,17 @@
       background: rgba(255, 179, 71, 0.08);
     }
 
+    .kz-status-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--kz-muted);
+      font-size: 0.82rem;
+      line-height: 1.7;
+    }
+
     .kz-back {
       display: block;
       margin-top: 12px;
@@ -142,18 +163,6 @@
       font-size: 0.85rem;
     }
     .kz-back:hover { color: var(--kz-gold); }
-
-    .kz-status-box {
-      display: none;
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(255, 179, 71, 0.12);
-      border: 1px solid rgba(255, 179, 71, 0.45);
-      color: var(--kz-cream);
-      font-size: 0.86rem;
-    }
-    .kz-status-box.on { display: block; }
   </style>
 </head>
 <body>
@@ -175,7 +184,7 @@
       </svg>
       <div>
         <h1>Kinzw <span>Quality</span></h1>
-        <p>إتمام الدفع بالبطاقة عبر Moyasar</p>
+        <p>إتمام الطلب عبر المتجر المعتمد</p>
       </div>
     </div>
 
@@ -188,22 +197,29 @@
     </div>
 
     <div class="kz-field">
-      <label for="kz-customer-name">اسم العميل (يُحفظ مع وصف الطلب)</label>
+      <label for="kz-customer-name">اسم العميل (يُستخدم في رسالة التأكيد)</label>
       <input id="kz-customer-name" type="text" placeholder="اكتب اسمك الكامل أو اسم حسابك..." />
     </div>
 
-    <div class="mysr-form"></div>
+    <a class="kz-pay-btn" id="kz-go-store" href="https://nasrzstore.com/product/tiktok-quality-6" target="_blank" rel="noopener noreferrer">
+      الانتقال إلى صفحة المنتج لإتمام الطلب
+    </a>
 
-    <div class="kz-status-box" id="kz-status-box"></div>
+    <div class="kz-plans-switch">
+      <a class="kz-switch-btn" id="kz-switch-month" href="./checkout.html?plan=month">باقة الشهر</a>
+      <a class="kz-switch-btn" id="kz-switch-lifetime" href="./checkout.html?plan=lifetime">مدى الحياة</a>
+    </div>
 
-    <a class="kz-wa-confirm" id="kz-wa-confirm" href="#" target="_blank" rel="noopener">إرسال الاسم وتأكيد الدفع على واتساب</a>
+    <div class="kz-status-box" id="kz-status-box">
+      بعد إتمام الطلب في المتجر، أرسل اسمك ورقم الطلب عبر واتساب لاستلام كود التفعيل وتفعيله على جهازك.
+    </div>
+
+    <a class="kz-wa-confirm" id="kz-wa-confirm" href="#" target="_blank" rel="noopener noreferrer">إرسال الاسم وتأكيد الطلب على واتساب</a>
     <a class="kz-back" href="./index.html">← العودة إلى المتجر</a>
   </main>
 
   <script>
     (() => {
-      // ضع Publishable Key من لوحة Moyasar (لا تضع Secret Key أبدًا)
-      const PUBLISHABLE_KEY = "pk_live_L7FBSaMS2dPx3gi9Wv5fERouatbyDknF1Buo7wHu";
       const WHATSAPP_NUMBER = "966578028086";
 
       const params = new URLSearchParams(location.search);
@@ -213,15 +229,15 @@
       const plans = {
         month: {
           label: "باقة الشهر",
-          sub: "دفع شهري - TikTok 60",
-          amountHalalas: 999,
-          priceText: "9.99 ريال"
+          sub: "اشتراك شهري - TikTok 60",
+          priceText: "9.99 ريال",
+          storeUrl: "https://nasrzstore.com/product/tiktok-quality-6"
         },
         lifetime: {
           label: "باقة مدى الحياة",
           sub: "دفعة واحدة - TikTok 60",
-          amountHalalas: 3999,
-          priceText: "39.99 ريال"
+          priceText: "39.99 ريال",
+          storeUrl: "https://nasrzstore.com/product/tiktok-quality-5"
         }
       };
 
@@ -230,61 +246,33 @@
       document.getElementById("kz-plan-sub").textContent = selected.sub;
       document.getElementById("kz-plan-price").textContent = selected.priceText;
 
+      const goStoreBtn = document.getElementById("kz-go-store");
+      goStoreBtn.href = selected.storeUrl;
+
+      const switchMonth = document.getElementById("kz-switch-month");
+      const switchLifetime = document.getElementById("kz-switch-lifetime");
+      switchMonth.classList.toggle("active", planKey === "month");
+      switchLifetime.classList.toggle("active", planKey === "lifetime");
+
       const nameInput = document.getElementById("kz-customer-name");
       nameInput.value = initialName;
 
       const waConfirm = document.getElementById("kz-wa-confirm");
-      const status = params.get("status") || "";
-      const paymentId = params.get("id") || "";
 
-      const syncWaConfirm = () => {
+      const syncLinks = () => {
         const buyer = (nameInput.value || "").trim() || "غير مكتوب";
+        switchMonth.href = "./checkout.html?plan=month&name=" + encodeURIComponent(buyer);
+        switchLifetime.href = "./checkout.html?plan=lifetime&name=" + encodeURIComponent(buyer);
         const text =
           `طلب جديد - Kinzw Quality\n` +
           `الاسم: ${buyer}\n` +
-          `الباقة: ${selected.label} (${selected.priceText})` +
-          (paymentId ? `\nرقم العملية: ${paymentId}` : "");
+          `الباقة: ${selected.label} (${selected.priceText})\n` +
+          `رابط المنتج: ${selected.storeUrl}`;
         waConfirm.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
       };
 
-      const getDescription = () => {
-        const customer = (nameInput.value || "").trim() || "غير مكتوب";
-        return `Kinzw Quality | ${selected.label} (${selected.priceText}) | العميل: ${customer}`;
-      };
-
-      const initForm = () => {
-        const container = document.querySelector(".mysr-form");
-        if (!container || typeof Moyasar === "undefined") return;
-        container.innerHTML = "";
-        Moyasar.init({
-          element: ".mysr-form",
-          amount: selected.amountHalalas,
-          currency: "SAR",
-          description: getDescription(),
-          publishable_api_key: PUBLISHABLE_KEY,
-          callback_url: location.origin + location.pathname + "?plan=" + planKey + "&done=1&name=" + encodeURIComponent((nameInput.value || "").trim()),
-          methods: ["creditcard"],
-          metadata: {
-            plan: planKey,
-            customer_name: (nameInput.value || "").trim() || "غير مكتوب"
-          }
-        });
-      };
-
-      if (params.get("done") === "1") {
-        const box = document.getElementById("kz-status-box");
-        box.classList.add("on");
-        if (status === "paid") {
-          box.innerHTML = `تم الدفع بنجاح! رقم العملية: <b>${paymentId}</b><br>اضغط زر واتساب بالأسفل لإرسال اسمك ورقم العملية لتفعيل اشتراكك.`;
-        } else {
-          box.innerHTML = `حالة العملية: <b>${status || "غير مكتملة"}</b>. يمكنك المحاولة مرة أخرى.`;
-        }
-      }
-
-      nameInput.addEventListener("input", syncWaConfirm);
-      nameInput.addEventListener("change", initForm);
-      syncWaConfirm();
-      initForm();
+      nameInput.addEventListener("input", syncLinks);
+      syncLinks();
     })();
   </script>
 </body>

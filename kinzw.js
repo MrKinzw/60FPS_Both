@@ -1,5 +1,5 @@
 /* =====================================================================
-   KINZW QUALITY — Welcome screen + interactive contact & checkout panel
+   KINZW QUALITY — Welcome screen + interactive contact & store panel
    Self-contained script. Edit only the CONFIG block.
    Add ?kz=off to any URL to disable it for testing.
    ===================================================================== */
@@ -10,7 +10,7 @@
 
   const CONFIG = {
     storeUrl: "https://mrkinzw.github.io/60FPS_Both/",
-    cssUrl: "./kinzw.css?v=5",
+    cssUrl: "./kinzw.css?v=6",
     brand1: "Kinzw",
     brand2: "Quality",
     tagline: "متجر الجودة · كل شي عندنا بأعلى مستوى",
@@ -21,16 +21,16 @@
     tiktok: "2w98",
     product: {
       name: "اشتراك TikTok 60",
-      desc: "اكتب اسمك أولًا ثم اختر الباقة لفتح صفحة الدفع وتجهيز رسالتك.",
+      desc: "اكتب اسمك أولًا ثم اختر الباقة للانتقال إلى صفحة المنتج وتجهيز رسالتك.",
       tag: "الباقات المتاحة",
       monthLabel: "باقة الشهر",
       monthSub: "دفع شهري",
       monthPrice: "9.99 ريال",
-      monthPayUrl: "./checkout.html?plan=month",
+      monthPayUrl: "https://nasrzstore.com/product/tiktok-quality-6",
       lifetimeLabel: "مدى الحياة",
       lifetimeSub: "مرة واحدة",
       lifetimePrice: "39.99 ريال",
-      lifetimePayUrl: "./checkout.html?plan=lifetime"
+      lifetimePayUrl: "https://nasrzstore.com/product/tiktok-quality-5"
     },
     status: ["جاري تجهيز المتجر", "نحمّل أفضل جودة", "اللمسات الأخيرة", "أهلاً بك في Kinzw Quality"]
   };
@@ -176,31 +176,31 @@
           <span class="tag">${CONFIG.product.tag}</span>
           <h4>${CONFIG.product.name}</h4>
           <p>${CONFIG.product.desc}</p>
-          <input class="kz-name-input" id="kz-buyer-name" type="text" placeholder="اكتب اسمك هنا قبل الدفع..." autocomplete="name" />
+          <input class="kz-name-input" id="kz-buyer-name" type="text" placeholder="اكتب اسمك هنا قبل الطلب..." autocomplete="name" />
           <div class="kz-plans">
-            <a class="kz-btn" id="kz-pay-month" href="${CONFIG.product.monthPayUrl}" target="_blank" rel="noopener">
+            <a class="kz-btn" id="kz-pay-month" href="${CONFIG.product.monthPayUrl}" target="_blank" rel="noopener noreferrer">
               <span>${CONFIG.product.monthLabel}</span>
               <small>${CONFIG.product.monthSub}</small>
               <strong>${CONFIG.product.monthPrice}</strong>
             </a>
-            <a class="kz-btn kz-year" id="kz-pay-lifetime" href="${CONFIG.product.lifetimePayUrl}" target="_blank" rel="noopener">
+            <a class="kz-btn kz-year" id="kz-pay-lifetime" href="${CONFIG.product.lifetimePayUrl}" target="_blank" rel="noopener noreferrer">
               <span>${CONFIG.product.lifetimeLabel}</span>
               <small>${CONFIG.product.lifetimeSub}</small>
               <strong>${CONFIG.product.lifetimePrice}</strong>
             </a>
           </div>
           <div class="kz-note" id="kz-order-note"></div>
-          <a class="kz-send-wa" id="kz-send-wa" href="${wa()}" target="_blank" rel="noopener">إرسال الاسم وتأكيد الطلب على واتساب</a>
+          <a class="kz-send-wa" id="kz-send-wa" href="${wa()}" target="_blank" rel="noopener noreferrer">إرسال الاسم وتأكيد الطلب على واتساب</a>
         </div>
-        <a class="kz-card wa" href="${wa()}" target="_blank" rel="noopener">
+        <a class="kz-card wa" href="${wa()}" target="_blank" rel="noopener noreferrer">
           <span class="kz-ico">${ICON.wa}</span>
           <span class="tx"><b>واتساب</b><small>${local}</small></span><span class="go">‹</span>
         </a>
-        <a class="kz-card ig" href="https://instagram.com/${CONFIG.instagram}" target="_blank" rel="noopener">
+        <a class="kz-card ig" href="https://instagram.com/${CONFIG.instagram}" target="_blank" rel="noopener noreferrer">
           <span class="kz-ico">${ICON.ig}</span>
           <span class="tx"><b>انستقرام</b><small>@${CONFIG.instagram}</small></span><span class="go">‹</span>
         </a>
-        <a class="kz-card tk" href="https://www.tiktok.com/@${CONFIG.tiktok}" target="_blank" rel="noopener">
+        <a class="kz-card tk" href="https://www.tiktok.com/@${CONFIG.tiktok}" target="_blank" rel="noopener noreferrer">
           <span class="kz-ico">${ICON.tk}</span>
           <span class="tx"><b>تيك توك</b><small>@${CONFIG.tiktok}</small></span><span class="go">‹</span>
         </a>
@@ -214,12 +214,9 @@
     const sendWaBtn = $("#kz-send-wa", root);
     let lastPlan = { key: "month", label: CONFIG.product.monthLabel, price: CONFIG.product.monthPrice, url: CONFIG.product.monthPayUrl };
 
-    const buildTargetUrl = (baseUrl, buyer) =>
-      `${baseUrl}&name=${encodeURIComponent(buyer)}`;
-
     const buildMessage = (plan) => {
       const buyer = (nameInput.value || "").trim() || "غير مكتوب";
-      return `طلب جديد - Kinzw Quality\nالاسم: ${buyer}\nالباقة: ${plan.label} (${plan.price})\nصفحة الدفع: ${CONFIG.storeUrl}checkout.html?plan=${plan.key}&name=${encodeURIComponent(buyer)}`;
+      return `طلب جديد - Kinzw Quality\nالاسم: ${buyer}\nالباقة: ${plan.label} (${plan.price})\nرابط المنتج: ${plan.url}`;
     };
 
     const syncWaLink = () => {
@@ -231,17 +228,17 @@
       if (!buyer) {
         e.preventDefault();
         nameInput.focus();
-        noteEl.textContent = "اكتب اسمك أولًا ثم اضغط على الباقة للمتابعة للدفع.";
+        noteEl.textContent = "اكتب اسمك أولًا ثم اضغط على الباقة للانتقال إلى المتجر.";
         return;
       }
       lastPlan = plan;
-      e.currentTarget.href = buildTargetUrl(plan.url, buyer);
+      e.currentTarget.href = plan.url;
       const msg = buildMessage(plan);
       syncWaLink();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(msg).catch(() => {});
       }
-      noteEl.textContent = "تم تجهيز اسمك لصفحة الدفع؛ أكمل الدفع ثم أرسل التأكيد على واتساب.";
+      noteEl.textContent = "تم نسخ تفاصيل طلبك؛ أكمل الطلب في المتجر ثم أرسل التأكيد على واتساب.";
     };
 
     $("#kz-pay-month", root).addEventListener("click", (e) => {
