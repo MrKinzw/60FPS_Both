@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M60 6l44 24v60L60 114 16 90V30z' fill='%230c0406' stroke='%23ff2a45' stroke-width='6'/%3E%3Cpath d='M44 34h11v21l23-21h14L68 58l25 28H78L55 61v25H44z' fill='%23ff2a45'/%3E%3Cpath d='M30 96h60' stroke='%23ffb347' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0c0406">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,6 +83,177 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 
 <p id="boot" style="text-align:center">جاري التحقق...</p>
 </main>
-<script src="ffmpeg.js"></script>
 <script>
-// ===== ضع هنا رابط الـ Worker بعد ما تنشره (
+(() => {
+  const $ = id => document.getElementById(id);
+  const API = 'https://kz-license.kinzw2w98.workers.dev';
+  const WASM = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm';
+  const ERR = {
+    invalid: 'الكود غير صحيح.',
+    used: 'هذا الكود مستخدم على جهاز ثاني. كل كود لجهاز واحد فقط.',
+    expired: 'انتهى اشتراك هذا الكود.',
+    revoked: 'تم إيقاف هذا الكود.',
+    too_many: 'محاولات كثيرة. جرّب بعد ساعة.',
+    bad_request: 'اكتب الكود كامل.',
+    network: 'ما قدرت أتصل. تأكد من النت وجرّب مرة ثانية.',
+    server: 'صار خطأ في الخادم. جرّب بعد شوي.'
+  };
+  const DESC = {
+    fps60: 'يعدّل توقيت الفريمات داخل الملف بدون إعادة ترميز. لا يضيف فريمات جديدة.',
+    audio: 'يعدّل مسار الصوت داخل الملف، والصورة تبقى بدون تغيير. يفضّل MP4 بصوت AAC.'
+  };
+
+  let deviceId = localStorage.getItem('kz_device');
+  if (!deviceId) {
+    deviceId = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now())
+      .replace(/[^A-Za-z0-9-]/g, '').padEnd(32, '0');
+    localStorage.setItem('kz_device', deviceId);
+  }
+  let token = localStorage.getItem('kz_token') || '';
+  let method = 'fps60', input, output, methods = null, ffLoaded = false;
+
+  function showGate(message) {
+    token = ''; methods = null; localStorage.removeItem('kz_token');
+    $('boot').hidden = true; $('app').hidden = true; $('gate').hidden = false;
+    $('gmsg').textContent = message || '';
+  }
+
+  function showApp(info) {
+    $('boot').hidden = true; $('gate').hidden = true; $('app').hidden = false;
+    if (info.type === 'lifetime' || !info.expiresAt) $('plan').textContent = 'اشتراكك: مدى الحياة';
+    else {
+      const days = Math.max(0, Math.ceil((info.expiresAt - Date.now()) / 86400000));
+      $('plan').textContent = 'اشتراكك: شهري، باقي ' + days + ' يوم';
+    }
+    $('mdesc').textContent = DESC[method];
+  }
+
+  async function api(path, body) {
+    try {
+      const r = await fetch(API + path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      return r.headers.get('content-type')?.includes('json') ? r.json() : { ok: false, error: 'server' };
+    } catch {
+      return { ok: false, error: 'network' };
+    }
+  }
+
+  async function ensureFFmpeg() {
+    if (ffLoaded && window.FFmpegWASM) return;
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = './ffmpeg.js';
+      s.onload = () => { ffLoaded = true; resolve(); };
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  async function start() {
+    if (!token) return showGate();
+    const timer = setTimeout(() => {
+      if ($('boot') && !$('boot').hidden) showGate();
+    }, 5000);
+    const j = await api('/verify', { token, deviceId });
+    clearTimeout(timer);
+    if (j.ok) return showApp(j);
+    if (j.error === 'network' || j.error === 'server') return showGate(ERR[j.error]);
+    showGate(ERR[j.error] || ERR.invalid);
+  }
+
+  $('activate').onclick = async () => {
+    const code = $('code').value.trim();
+    if (!code) { $('gmsg').textContent = ERR.bad_request; return; }
+    $('activate').disabled = true; $('gmsg').textContent = 'جاري التفعيل...';
+    const j = await api('/activate', { code, deviceId });
+    $('activate').disabled = false;
+    if (j.ok) { token = j.token; localStorage.setItem('kz_token', token); $('gmsg').textContent = ''; showApp(j); }
+    else $('gmsg').textContent = ERR[j.error] || ERR.invalid;
+  };
+  $('code').onkeydown = e => { if (e.key === 'Enter') $('activate').click(); };
+
+  document.querySelectorAll('.m').forEach(b => b.onclick = () => {
+    method = b.dataset.m;
+    document.querySelectorAll('.m').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    $('mdesc').textContent = DESC[method];
+  });
+
+  $('file').onchange = e => {
+    input = e.target.files[0];
+    output = null;
+    $('save').hidden = true;
+    $('run').disabled = !input;
+    $('name').textContent = input ? input.name : 'اختر الفيديو';
+    $('msg').textContent = '';
+  };
+
+  async function loadMethods() {
+    if (methods) return methods;
+    const r = await fetch(API + '/methods', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token, deviceId })
+    });
+    if (!r.ok) {
+      const j = await r.json().catch(() => ({}));
+      throw { auth: r.status !== 500, error: j.error || 'server' };
+    }
+    methods = new Function('return ' + await r.text())();
+    return methods;
+  }
+
+  $('run').onclick = async () => {
+    $('run').disabled = $('file').disabled = true;
+    $('save').hidden = true;
+    let ff = null;
+    try {
+      $('msg').textContent = 'جاري التحقق من الاشتراك...';
+      const m = await loadMethods();
+      const ctx = {
+        input,
+        msg: t => { $('msg').textContent = t; },
+        loadFF: async () => {
+          $('msg').textContent = 'جاري تحميل المحرك (أول مرة تأخذ وقت)...';
+          await ensureFFmpeg();
+          ff = new FFmpegWASM.FFmpeg();
+          await ff.load({ coreURL: new URL('ffmpeg-core.js', location.href).href, wasmURL: WASM });
+          return ff;
+        }
+      };
+      output = await m[method](ctx);
+      $('save').hidden = false;
+      $('msg').textContent = 'خلصت. اضغط حفظ الفيديو.';
+    } catch (err) {
+      console.error(err);
+      if (err && err.auth) showGate(ERR[err.error] || ERR.invalid);
+      else if (err && err.error === 'network') $('msg').textContent = ERR.network;
+      else if (err && err.message === 'NOAUDIO') $('msg').textContent = 'الفيديو لازم يكون فيه صوت لهذي الطريقة.';
+      else $('msg').textContent = 'ما تمت المعالجة. تأكد من النت، أو جرب فيديو أصغر بصيغة MP4.';
+    } finally {
+      if (ff) ff.terminate();
+      $('run').disabled = $('file').disabled = false;
+    }
+  };
+
+  $('save').onclick = async () => {
+    if (navigator.canShare && navigator.canShare({ files: [output] })) {
+      try { await navigator.share({ files: [output] }); return; }
+      catch (e) { if (e.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(output);
+    a.download = output.name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  };
+
+  start();
+})();
+</script>
+<link rel="stylesheet" href="./kinzw.css?v=5" />
+<script src="./kinzw.js?v=5" defer></script>
+</body>
+</html>
