@@ -1,5 +1,5 @@
 /* =====================================================================
-   KINZW QUALITY — Welcome screen + interactive contact panel
+   KINZW QUALITY — Welcome screen + interactive contact & checkout panel
    Self-contained script. Edit only the CONFIG block.
    Add ?kz=off to any URL to disable it for testing.
    ===================================================================== */
@@ -8,10 +8,9 @@
   if (window.__KZ__) return; window.__KZ__ = true;
   if (location.search.indexOf("kz=off") > -1) return;
 
-  /* ============================ CONFIG ============================ */
   const CONFIG = {
     storeUrl: "https://mrkinzw.github.io/60FPS_Both/",
-    cssUrl: "./kinzw.css?v=2",
+    cssUrl: "./kinzw.css?v=3",
     brand1: "Kinzw",
     brand2: "Quality",
     tagline: "متجر الجودة · كل شي عندنا بأعلى مستوى",
@@ -22,19 +21,19 @@
     tiktok: "2w98",
     product: {
       name: "اشتراك TikTok 60",
-      desc: "اختر باقة الشهر أو باقة مدى الحياة للدفع المباشر عبر Moyasar.",
+      desc: "اكتب اسمك أولًا ثم اختر الباقة لفتح صفحة الدفع وتجهيز رسالتك.",
       tag: "الباقات المتاحة",
       monthLabel: "باقة الشهر",
       monthSub: "دفع شهري",
-      monthPayUrl: "https://checkout.moyasar.com/invoices/ef3cebac-731d-4c00-b4ef-608660002c8b",
+      monthPrice: "9.99 ريال",
+      monthPayUrl: "./checkout.html?plan=month",
       lifetimeLabel: "مدى الحياة",
       lifetimeSub: "مرة واحدة",
-      lifetimePayUrl: "https://checkout.moyasar.com/invoices/01bc0644-e838-4acf-84b0-2782a5eebb62",
-      msg: "السلام عليكم، أبي أطلب اشتراك من Kinzw Quality"
+      lifetimePrice: "39.99 ريال",
+      lifetimePayUrl: "./checkout.html?plan=lifetime"
     },
     status: ["جاري تجهيز المتجر", "نحمّل أفضل جودة", "اللمسات الأخيرة", "أهلاً بك في Kinzw Quality"]
   };
-  /* ================================================================ */
 
   const $ = (s, r) => (r || document).querySelector(s);
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -75,6 +74,16 @@
 </svg>`;
 
   const brandHTML = `<span class="k">${CONFIG.brand1}</span> <span class="q">${CONFIG.brand2}</span>`;
+
+  const cleanLegacyPage = () => {
+    document.querySelectorAll("body *").forEach((node) => {
+      if (node.closest && node.closest(".kz-root, #kz-welcome")) return;
+      const txt = (node.textContent || "").trim();
+      if (txt.includes("PRIVATE FOR Kinzw") || txt.includes("@UP_6")) {
+        node.style.display = "none";
+      }
+    });
+  };
 
   document.addEventListener("pointermove", (e) => {
     const t = e.target.closest && e.target.closest(".kz-card, .kz-btn");
@@ -135,13 +144,8 @@
     w.addEventListener("click", () => { if (parseInt(n.textContent, 10) > 60) close(); });
   };
 
-  const resolveUrl = (url, fallbackMsg) =>
-    url && url.indexOf("http") === 0 ? url : wa(fallbackMsg);
-
   const contact = () => {
     if ($(".kz-root")) return;
-    const monthHref = resolveUrl(CONFIG.product.monthPayUrl, "السلام عليكم، أبي أطلب باقة الشهر من Kinzw Quality");
-    const lifetimeHref = resolveUrl(CONFIG.product.lifetimePayUrl, "السلام عليكم، أبي أطلب باقة مدى الحياة من Kinzw Quality");
 
     const root = el("div", "kz-root");
     root.innerHTML = `
@@ -156,10 +160,21 @@
           <span class="tag">${CONFIG.product.tag}</span>
           <h4>${CONFIG.product.name}</h4>
           <p>${CONFIG.product.desc}</p>
+          <input class="kz-name-input" id="kz-buyer-name" type="text" placeholder="اكتب اسمك هنا قبل الدفع..." autocomplete="name" />
           <div class="kz-plans">
-            <a class="kz-btn" href="${monthHref}" target="_blank" rel="noopener">${CONFIG.product.monthLabel}<small>${CONFIG.product.monthSub}</small></a>
-            <a class="kz-btn kz-year" href="${lifetimeHref}" target="_blank" rel="noopener">${CONFIG.product.lifetimeLabel}<small>${CONFIG.product.lifetimeSub}</small></a>
+            <a class="kz-btn" id="kz-pay-month" href="${CONFIG.product.monthPayUrl}" target="_blank" rel="noopener">
+              <span>${CONFIG.product.monthLabel}</span>
+              <small>${CONFIG.product.monthSub}</small>
+              <strong>${CONFIG.product.monthPrice}</strong>
+            </a>
+            <a class="kz-btn kz-year" id="kz-pay-lifetime" href="${CONFIG.product.lifetimePayUrl}" target="_blank" rel="noopener">
+              <span>${CONFIG.product.lifetimeLabel}</span>
+              <small>${CONFIG.product.lifetimeSub}</small>
+              <strong>${CONFIG.product.lifetimePrice}</strong>
+            </a>
           </div>
+          <div class="kz-note" id="kz-order-note"></div>
+          <a class="kz-send-wa" id="kz-send-wa" href="${wa()}" target="_blank" rel="noopener">إرسال الاسم وتأكيد الطلب على واتساب</a>
         </div>
         <a class="kz-card wa" href="${wa()}" target="_blank" rel="noopener">
           <span class="kz-ico">${ICON.wa}</span>
@@ -176,7 +191,54 @@
       </div>`;
     document.body.appendChild(root);
 
-    const fab = $(".kz-fab", root), panel = $(".kz-panel", root);
+    const fab = $(".kz-fab", root);
+    const panel = $(".kz-panel", root);
+    const nameInput = $("#kz-buyer-name", root);
+    const noteEl = $("#kz-order-note", root);
+    const sendWaBtn = $("#kz-send-wa", root);
+    let lastPlan = { label: CONFIG.product.monthLabel, price: CONFIG.product.monthPrice, url: CONFIG.product.monthPayUrl };
+
+    const buildTargetUrl = (baseUrl, buyer) =>
+      `${baseUrl}&name=${encodeURIComponent(buyer)}`;
+
+    const buildMessage = (plan) => {
+      const buyer = (nameInput.value || "").trim() || "غير مكتوب";
+      return `طلب جديد - Kinzw Quality\nالاسم: ${buyer}\nالباقة: ${plan.label} (${plan.price})\nصفحة الدفع: ${CONFIG.storeUrl}checkout.html?plan=${plan.key}&name=${encodeURIComponent(buyer)}`;
+    };
+
+    const syncWaLink = () => {
+      sendWaBtn.href = wa(buildMessage(lastPlan));
+    };
+
+    const handlePlanClick = (e, plan) => {
+      const buyer = (nameInput.value || "").trim();
+      if (!buyer) {
+        e.preventDefault();
+        nameInput.focus();
+        noteEl.textContent = "اكتب اسمك أولًا ثم اضغط على الباقة للمتابعة للدفع.";
+        return;
+      }
+      lastPlan = plan;
+      e.currentTarget.href = buildTargetUrl(plan.url, buyer);
+      const msg = buildMessage(plan);
+      syncWaLink();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+      noteEl.textContent = "تم تجهيز اسمك لصفحة الدفع؛ أكمل الدفع ثم أرسل التأكيد على واتساب.";
+    };
+
+    $("#kz-pay-month", root).addEventListener("click", (e) => {
+      handlePlanClick(e, { key: "month", label: CONFIG.product.monthLabel, price: CONFIG.product.monthPrice, url: CONFIG.product.monthPayUrl });
+    });
+
+    $("#kz-pay-lifetime", root).addEventListener("click", (e) => {
+      handlePlanClick(e, { key: "lifetime", label: CONFIG.product.lifetimeLabel, price: CONFIG.product.lifetimePrice, url: CONFIG.product.lifetimePayUrl });
+    });
+
+    nameInput.addEventListener("input", syncWaLink);
+    syncWaLink();
+
     const set = (on) => { panel.classList.toggle("on", on); fab.setAttribute("aria-expanded", String(on)); };
     fab.addEventListener("click", () => set(!panel.classList.contains("on")));
     $(".kz-close", root).addEventListener("click", () => set(false));
@@ -185,6 +247,7 @@
   };
 
   const init = () => {
+    cleanLegacyPage();
     try { welcome(); } catch (e) { console.warn("Kinzw welcome:", e); }
     try { contact(); } catch (e) { console.warn("Kinzw contact:", e); }
   };

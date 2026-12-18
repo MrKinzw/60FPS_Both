@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدفع | Kinzw Quality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet" />
+
+  <!-- مكتبة Moyasar Payment Form الرسمية -->
+  <link rel="stylesheet" href="https://cdn.moyasar.com/mpf/1.14.0/moyasar.css" />
+  <script src="https://cdn.moyasar.com/mpf/1.14.0/moyasar.js"></script>
+
+  <style>
+    :root {
+      --kz-bg: #0c0406;
+      --kz-card: #16070b;
+      --kz-red: #ff2a45;
+      --kz-red-2: #8a0015;
+      --kz-gold: #ffb347;
+      --kz-cream: #fff1c9;
+      --kz-text: #f7f3f4;
+      --kz-muted: #b7a7ac;
+      --kz-border: rgba(255, 42, 69, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: radial-gradient(circle at 50% 0%, #2a060d 0%, var(--kz-bg) 68%);
+      color: var(--kz-text);
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    }
+
+    .kz-checkout-wrap {
+      width: 100%;
+      max-width: 480px;
+      background: var(--kz-card);
+      border: 1px solid var(--kz-border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .kz-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .kz-top svg { width: 48px; height: 48px; flex-shrink: 0; }
+    .kz-top h1 { margin: 0; font-size: 1.25rem; font-weight: 900; }
+    .kz-top h1 span { color: var(--kz-gold); }
+    .kz-top p { margin: 2px 0 0; font-size: 0.84rem; color: var(--kz-muted); }
+
+    .kz-summary {
+      margin: 14px 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .kz-summary b { display: block; font-size: 0.96rem; color: var(--kz-cream); }
+    .kz-summary small { color: var(--kz-muted); font-size: 0.8rem; }
+    .kz-price { font-size: 1.25rem; font-weight: 900; color: var(--kz-gold); white-space: nowrap; }
+
+    .kz-field { margin-bottom: 14px; }
+    .kz-field label { display: block; font-size: 0.84rem; margin-bottom: 6px; color: var(--kz-cream); }
+    .kz-field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--kz-border);
+      background: #0c0406;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .kz-field input:focus { border-color: var(--kz-gold); }
+
+    /* تخصيص مظهر نموذج Moyasar ليتطابق مع Kinzw Quality */
+    .mysr-form {
+      background: rgba(12, 4, 6, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .mysr-form-input {
+      background: #0c0406 !important;
+      color: #fff !important;
+      border: 1px solid rgba(255, 42, 69, 0.38) !important;
+      border-radius: 10px !important;
+    }
+
+    .mysr-form-label {
+      color: var(--kz-cream) !important;
+      font-family: "Cairo", system-ui, sans-serif !important;
+    }
+
+    .mysr-form-button {
+      background: linear-gradient(135deg, var(--kz-red), var(--kz-red-2)) !important;
+      color: #fff !important;
+      border-radius: 12px !important;
+      font-family: "Cairo", system-ui, sans-serif !important;
+      font-weight: 800 !important;
+    }
+
+    .kz-back {
+      display: block;
+      margin-top: 14px;
+      text-align: center;
+      color: var(--kz-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    .kz-back:hover { color: var(--kz-gold); }
+
+    .kz-status-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 179, 71, 0.12);
+      border: 1px solid rgba(255, 179, 71, 0.45);
+      color: var(--kz-cream);
+      font-size: 0.86rem;
+    }
+    .kz-status-box.on { display: block; }
+  </style>
+</head>
+<body>
+  <main class="kz-checkout-wrap">
+    <div class="kz-top">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="kzg1c" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff6b7e"/><stop offset=".55" stop-color="#ff2a45"/><stop offset="1" stop-color="#8a0015"/>
+          </linearGradient>
+          <linearGradient id="kzg2c" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff1c9"/><stop offset="1" stop-color="#ffb347"/>
+          </linearGradient>
+        </defs>
+        <path d="M60 6l44 24v60L60 114 16 90V30z" fill="#0c0406" stroke="url(#kzg1c)" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M60 16l35 19v50L60 104 25 85V35z" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+        <path d="M44 34h11v21l23-21h14L68 58l25 28H78L55 61v25H44z" fill="url(#kzg1c)"/>
+        <path d="M30 96h60" stroke="url(#kzg2c)" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>Kinzw <span>Quality</span></h1>
+        <p>إتمام الدفع الآمن عبر Moyasar</p>
+      </div>
+    </div>
+
+    <div class="kz-summary">
+      <div>
+        <b id="kz-plan-name">باقة الشهر</b>
+        <small id="kz-plan-sub">اشتراك TikTok 60</small>
+      </div>
+      <div class="kz-price" id="kz-plan-price">9.99 ريال</div>
+    </div>
+
+    <div class="kz-field">
+      <label for="kz-customer-name">اسم العميل (يُحفظ مع وصف الطلب)</label>
+      <input id="kz-customer-name" type="text" placeholder="اكتب اسمك الكامل أو اسم حسابك..." />
+    </div>
+
+    <!-- هنا يظهر نموذج Moyasar -->
+    <div class="mysr-form"></div>
+
+    <div class="kz-status-box" id="kz-status-box"></div>
+
+    <a class="kz-back" href="./Index.html">← العودة إلى المتجر</a>
+  </main>
+
+  <script>
+    (() => {
+      // ضع هنا Publishable Key من لوحة Moyasar (يبدأ بـ pk_test_ للتجربة أو pk_live_ للإطلاق)
+      const PUBLISHABLE_KEY = "pk_live_L7FBSaMS2dPx3gi9Wv5fERouatbyDknF1Buo7wHu";
+
+      const params = new URLSearchParams(location.search);
+      const planKey = params.get("plan") === "lifetime" ? "lifetime" : "month";
+      const initialName = (params.get("name") || "").trim();
+
+      const plans = {
+        month: {
+          label: "باقة الشهر",
+          sub: "دفع شهري - TikTok 60",
+          amountHalalas: 999, // 9.99 SAR
+          priceText: "9.99 ريال"
+        },
+        lifetime: {
+          label: "باقة مدى الحياة",
+          sub: "دفعة واحدة - TikTok 60",
+          amountHalalas: 3999, // 39.99 SAR
+          priceText: "39.99 ريال"
+        }
+      };
+
+      const selected = plans[planKey];
+      document.getElementById("kz-plan-name").textContent = selected.label;
+      document.getElementById("kz-plan-sub").textContent = selected.sub;
+      document.getElementById("kz-plan-price").textContent = selected.priceText;
+
+      const nameInput = document.getElementById("kz-customer-name");
+      nameInput.value = initialName;
+
+      const getDescription = () => {
+        const customer = (nameInput.value || "").trim() || "غير مكتوب";
+        return `Kinzw Quality | ${selected.label} (${selected.priceText}) | العميل: ${customer}`;
+      };
+
+      const initForm = () => {
+        const container = document.querySelector(".mysr-form");
+        container.innerHTML = "";
+        Moyasar.init({
+          element: ".mysr-form",
+          amount: selected.amountHalalas,
+          currency: "SAR",
+          description: getDescription(),
+          publishable_api_key: PUBLISHABLE_KEY,
+          callback_url: location.origin + location.pathname + "?plan=" + planKey + "&done=1",
+          methods: ["creditcard"], // أضف "applepay" إذا فعّلته في لوحة Moyasar وتوثيق النطاق
+          metadata: {
+            plan: planKey,
+            customer_name: (nameInput.value || "").trim() || "غير مكتوب"
+          }
+        });
+      };
+
+      if (params.get("done") === "1") {
+        const status = params.get("status") || "";
+        const paymentId = params.get("id") || "";
+        const box = document.getElementById("kz-status-box");
+        box.classList.add("on");
+        if (status === "paid") {
+          box.innerHTML = `تم الدفع بنجاح! رقم العملية: <b>${paymentId}</b><br>أرسل هذا الرقم على واتساب لتفعيل اشتراكك فورًا.`;
+        } else {
+          box.innerHTML = `حالة العملية: <b>${status || "غير مكتملة"}</b>. يمكنك المحاولة مرة أخرى.`;
+        }
+      }
+
+      nameInput.addEventListener("change", initForm);
+      initForm();
+    })();
+  </script>
+</body>
+</html>

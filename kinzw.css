@@ -10,20 +10,30 @@
   --kz-border: rgba(255, 42, 69, 0.35);
 }
 
-/* توحيد هوية صفحة TikTok 60 مع Kinzw Quality */
 body {
   background: radial-gradient(circle at 50% 0%, #26070d 0%, var(--kz-bg) 65%) !important;
   color: var(--kz-text) !important;
   font-family: "Cairo", system-ui, -apple-system, sans-serif !important;
 }
 
-body input,
-body button,
-body .btn,
-body [class*="card"],
-body [class*="box"],
-body [class*="panel"] {
-  border-color: var(--kz-border) !important;
+body [class*="code"],
+body [class*="key"],
+body [class*="otp"],
+body [class*="token"],
+body [class*="dots"],
+body [class*="boxes"],
+body [style*="dashed"],
+body [style*="dotted"] {
+  display: none !important;
+}
+
+body input[placeholder*="KZ-"],
+body input[class*="code"],
+body input[class*="key"] {
+  display: block !important;
+  background: #140509 !important;
+  color: var(--kz-cream) !important;
+  border: 1px solid var(--kz-border) !important;
 }
 
 body button,
@@ -31,10 +41,10 @@ body .btn,
 body [type="submit"] {
   background: linear-gradient(135deg, var(--kz-red), var(--kz-red-2)) !important;
   color: #fff !important;
+  border: 1px solid var(--kz-border) !important;
   box-shadow: 0 8px 24px rgba(255, 42, 69, 0.25) !important;
 }
 
-/* شاشة الترحيب */
 #kz-welcome {
   position: fixed;
   inset: 0;
@@ -139,7 +149,6 @@ body [type="submit"] {
   to { transform: translateY(-105vh); opacity: 0; }
 }
 
-/* زر ولوحة التواصل والدفع */
 .kz-root {
   position: fixed;
   bottom: 20px;
@@ -172,7 +181,7 @@ body [type="submit"] {
   position: absolute;
   bottom: 64px;
   left: 0;
-  width: min(350px, calc(100vw - 32px));
+  width: min(360px, calc(100vw - 32px));
   background: var(--kz-card);
   border: 1px solid var(--kz-border);
   border-radius: 20px;
@@ -224,6 +233,22 @@ body [type="submit"] {
 .kz-product h4 { margin: 6px 0 4px; font-size: 1rem; }
 .kz-product p { margin: 0 0 10px; font-size: 0.84rem; color: var(--kz-muted); }
 
+.kz-name-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--kz-border);
+  background: #0c0406;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.kz-name-input:focus { border-color: var(--kz-gold); }
+
 .kz-plans {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -252,7 +277,29 @@ body [type="submit"] {
   color: #16070b;
 }
 
-.kz-btn small { font-size: 0.72rem; opacity: 0.9; font-weight: 700; }
+.kz-btn small { font-size: 0.72rem; opacity: 0.92; font-weight: 700; }
+.kz-btn strong { font-size: 0.92rem; font-weight: 900; }
+
+.kz-note {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  color: var(--kz-cream);
+  min-height: 18px;
+}
+
+.kz-send-wa {
+  display: block;
+  margin-top: 8px;
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--kz-cream);
+  border: 1px dashed rgba(255, 179, 71, 0.5);
+  background: rgba(255, 179, 71, 0.08);
+}
 
 .kz-card {
   position: relative;
