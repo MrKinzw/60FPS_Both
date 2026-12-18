@@ -1,23 +1,17 @@
-/* =====================================================================
-   KINZW QUALITY — Welcome screen + interactive contact panel
-   Self-contained script. Edit only the CONFIG block.
-   Add ?kz=off to any URL to disable it for testing.
-   ===================================================================== */
 (() => {
   "use strict";
   if (window.__KZ__) return; window.__KZ__ = true;
   if (location.search.indexOf("kz=off") > -1) return;
 
-  /* ============================ CONFIG ============================ */
   const CONFIG = {
     storeUrl: "https://mrkinzw.github.io/60FPS_Both/",
-    cssUrl: "https://cdn.jsdelivr.net/gh/mrkinzw/60FPS_Both@main/kinzw.css?v=1",
+    cssUrl: "./kinzw.css?v=1",
     brand1: "Kinzw",
     brand2: "Quality",
     tagline: "متجر الجودة · كل شي عندنا بأعلى مستوى",
-    welcomeMs: 3000,                       // welcome duration (ms)
-    oncePerSession: true,                  // show the welcome only once per visit
-    whatsapp: "966578028086",              // 0578028086 in international format (no +)
+    welcomeMs: 3000,
+    oncePerSession: true,
+    whatsapp: "966578028086",
     instagram: "kinzw_",
     tiktok: "2w98",
     product: {
@@ -29,14 +23,12 @@
     },
     status: ["جاري تجهيز المتجر", "نحمّل أفضل جودة", "اللمسات الأخيرة", "أهلاً بك في Kinzw Quality"]
   };
-  /* ================================================================ */
 
   const $ = (s, r) => (r || document).querySelector(s);
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const wa = (msg) => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg || "السلام عليكم، عندي استفسار");
   const local = "0" + CONFIG.whatsapp.replace(/^966/, "");
 
-  // تحميل احتياطي لملف CSS إذا لم يُضف في رأس الصفحة
   if (CONFIG.cssUrl && !$('link[data-kz-css]')) {
     const cssLink = el("link");
     cssLink.rel = "stylesheet";
@@ -45,14 +37,12 @@
     document.head.appendChild(cssLink);
   }
 
-  // font
   if (!$('link[data-kz-font]')) {
     const l = el("link"); l.rel = "stylesheet"; l.setAttribute("data-kz-font", "1");
     l.href = "https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap";
     document.head.appendChild(l);
   }
 
-  /* ---------- icons ---------- */
   const ICON = {
     wa: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.4L3 21z"/><path fill="#fff" stroke="none" d="M9 8.3c0 3.6 3.1 6.7 6.7 6.7l1.2-1.6-2.1-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2.1L9 8.3z"/></svg>',
     ig: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#fff" stroke="none"/></svg>',
@@ -60,7 +50,6 @@
     chat: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>'
   };
 
-  /* ---------- logo ---------- */
   const mark = (id) => `
 <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
@@ -75,7 +64,6 @@
 
   const brandHTML = `<span class="k">${CONFIG.brand1}</span> <span class="q">${CONFIG.brand2}</span>`;
 
-  /* ---------- ripple + pointer glow ---------- */
   document.addEventListener("pointermove", (e) => {
     const t = e.target.closest && e.target.closest(".kz-card, .kz-btn");
     if (!t) return;
@@ -93,7 +81,6 @@
     t.appendChild(d); setTimeout(() => d.remove(), 650);
   });
 
-  /* ---------- welcome screen ---------- */
   const welcome = () => {
     try { if (CONFIG.oncePerSession && sessionStorage.getItem("kz_w") === "1") return; sessionStorage.setItem("kz_w", "1"); } catch (e) {}
     const w = el("div"); w.id = "kz-welcome"; w.setAttribute("dir", "rtl");
@@ -136,7 +123,6 @@
     w.addEventListener("click", () => { if (parseInt(n.textContent, 10) > 60) close(); });
   };
 
-  /* ---------- contact launcher + panel ---------- */
   const contact = () => {
     if ($(".kz-root")) return;
     const buyHref = CONFIG.product.payUrl && CONFIG.product.payUrl.indexOf("http") === 0
@@ -187,11 +173,3 @@
   };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init, { once: true }) : init();
 })();
-```[cite: 1]
-
-### خطوتك التالية للاختبار
-1. حدّث `kinzw.js` في مستودع `60FPS_Both` على GitHub.
-2. افتح `[https://mrkinzw.github.io/60FPS_Both/](https://mrkinzw.github.io/60FPS_Both/)` واضغط **تواصل معنا** ثم **اطلب وادفع الآن**.
-3. بعد فتح صفحة Moyasar التجريبية، أكمل الدفع التجريبي وتأكد من ظهوره في قسم **Payments** داخل لوحة Moyasar[cite: 3].
-
-*(إذا كانت `kinzw.css` و`kinzw.js` داخل مجلد فرعي في GitHub وليست في المجلد الرئيسي للمستودع، قل لي اسم المجلد عشان أعدّل `cssUrl`.)*
