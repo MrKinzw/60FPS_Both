@@ -27,8 +27,8 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 #msg,#gmsg{min-height:3em;text-align:center;overflow-wrap:anywhere}
 #code{display:block;width:100%;padding:16px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:800 1.05rem Alexandria,sans-serif;text-align:center;letter-spacing:.06em;direction:ltr;text-transform:uppercase}
 #plan{text-align:center;margin:0 0 8px;color:var(--go);font-weight:800}
-.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.m{padding:14px 8px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:800 .85rem Alexandria,sans-serif;cursor:pointer}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.m{padding:14px 8px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:800 .95rem Alexandria,sans-serif;cursor:pointer}
 .m[aria-pressed=true]{background:var(--line);border-color:var(--line)}
 #mdesc{text-align:center;min-height:3.4em;font-size:.9rem}
 </style>
@@ -50,9 +50,8 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
   <p>اختر الطريقة والفيديو واضغط تشغيل. المعالجة تتم داخل جوالك، والفيديو ما ينرفع لأي مكان.</p>
   <div class="strip" aria-hidden="true"></div>
   <div class="methods" role="group" aria-label="الطريقة">
-    <button class="m" data-m="fps60" aria-pressed="true">١: الفريمات</button>
-    <button class="m" data-m="audio" aria-pressed="false">٢: الصوت</button>
-    <button class="m" data-m="qt" aria-pressed="false">٣: QuickTime</button>
+    <button class="m" data-m="fps60" aria-pressed="true">طريقة ١: الفريمات</button>
+    <button class="m" data-m="audio" aria-pressed="false">طريقة ٢: الصوت</button>
   </div>
   <p id="mdesc"></p>
   <label class="btn pick"><span id="name">اختر الفيديو</span><input id="file" type="file" accept="video/*"></label>
@@ -67,7 +66,7 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 <script src="ffmpeg.js"></script>
 <script>
 // ===== ضع هنا رابط الـ Worker بعد ما تنشره (README) =====
-const API = 'https://kz-license.YOUR-NAME.workers.dev';
+const API = 'https://kz-license.kinzw2w98.workers.dev';
 // =========================================================
 const $ = id => document.getElementById(id);
 const WASM = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm';
@@ -83,8 +82,7 @@ const ERR = {
 };
 const DESC = {
   fps60: 'يعدّل توقيت الفريمات داخل الملف بدون إعادة ترميز. لا يضيف فريمات جديدة.',
-  audio: 'يعدّل مسار الصوت داخل الملف، والصورة تبقى بدون تغيير. يفضّل MP4 بصوت AAC.',
-  qt: 'يعيد تغليف الملف بصيغة QuickTime مع صوت 48kHz. الصورة تبقى بدون إعادة ترميز.'
+  audio: 'يعدّل مسار الصوت داخل الملف، والصورة تبقى بدون تغيير. يفضّل MP4 بصوت AAC.'
 };
 
 let deviceId = localStorage.getItem('kz_device');
