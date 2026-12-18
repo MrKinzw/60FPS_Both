@@ -1,11 +1,17 @@
+/* =====================================================================
+   KINZW QUALITY — Welcome screen + interactive contact panel
+   Self-contained script. Edit only the CONFIG block.
+   Add ?kz=off to any URL to disable it for testing.
+   ===================================================================== */
 (() => {
   "use strict";
   if (window.__KZ__) return; window.__KZ__ = true;
   if (location.search.indexOf("kz=off") > -1) return;
 
+  /* ============================ CONFIG ============================ */
   const CONFIG = {
     storeUrl: "https://mrkinzw.github.io/60FPS_Both/",
-    cssUrl: "./kinzw.css?v=1",
+    cssUrl: "./kinzw.css?v=2",
     brand1: "Kinzw",
     brand2: "Quality",
     tagline: "متجر الجودة · كل شي عندنا بأعلى مستوى",
@@ -15,14 +21,20 @@
     instagram: "kinzw_",
     tiktok: "2w98",
     product: {
-      name: "الجودة",
-      desc: "منتجنا الأساسي: جودة عالية وتسليم سريع ودعم مباشر. ادفع مباشرة الآن.",
-      tag: "المنتج الرئيسي",
-      payUrl: "https://checkout.moyasar.com/invoices/ef3cebac-731d-4c00-b4ef-608660002c8b",
-      msg: "السلام عليكم، أبي أطلب منتج الجودة من Kinzw Quality"
+      name: "اشتراك TikTok 60",
+      desc: "اختر باقة الشهر أو باقة مدى الحياة للدفع المباشر عبر Moyasar.",
+      tag: "الباقات المتاحة",
+      monthLabel: "باقة الشهر",
+      monthSub: "دفع شهري",
+      monthPayUrl: "https://checkout.moyasar.com/invoices/ef3cebac-731d-4c00-b4ef-608660002c8b",
+      lifetimeLabel: "مدى الحياة",
+      lifetimeSub: "مرة واحدة",
+      lifetimePayUrl: "https://checkout.moyasar.com/invoices/01bc0644-e838-4acf-84b0-2782a5eebb62",
+      msg: "السلام عليكم، أبي أطلب اشتراك من Kinzw Quality"
     },
     status: ["جاري تجهيز المتجر", "نحمّل أفضل جودة", "اللمسات الأخيرة", "أهلاً بك في Kinzw Quality"]
   };
+  /* ================================================================ */
 
   const $ = (s, r) => (r || document).querySelector(s);
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -123,11 +135,13 @@
     w.addEventListener("click", () => { if (parseInt(n.textContent, 10) > 60) close(); });
   };
 
+  const resolveUrl = (url, fallbackMsg) =>
+    url && url.indexOf("http") === 0 ? url : wa(fallbackMsg);
+
   const contact = () => {
     if ($(".kz-root")) return;
-    const buyHref = CONFIG.product.payUrl && CONFIG.product.payUrl.indexOf("http") === 0
-      ? CONFIG.product.payUrl
-      : wa(CONFIG.product.msg);
+    const monthHref = resolveUrl(CONFIG.product.monthPayUrl, "السلام عليكم، أبي أطلب باقة الشهر من Kinzw Quality");
+    const lifetimeHref = resolveUrl(CONFIG.product.lifetimePayUrl, "السلام عليكم، أبي أطلب باقة مدى الحياة من Kinzw Quality");
 
     const root = el("div", "kz-root");
     root.innerHTML = `
@@ -142,7 +156,10 @@
           <span class="tag">${CONFIG.product.tag}</span>
           <h4>${CONFIG.product.name}</h4>
           <p>${CONFIG.product.desc}</p>
-          <a class="kz-btn" href="${buyHref}" target="_blank" rel="noopener">اطلب وادفع الآن</a>
+          <div class="kz-plans">
+            <a class="kz-btn" href="${monthHref}" target="_blank" rel="noopener">${CONFIG.product.monthLabel}<small>${CONFIG.product.monthSub}</small></a>
+            <a class="kz-btn kz-year" href="${lifetimeHref}" target="_blank" rel="noopener">${CONFIG.product.lifetimeLabel}<small>${CONFIG.product.lifetimeSub}</small></a>
+          </div>
         </div>
         <a class="kz-card wa" href="${wa()}" target="_blank" rel="noopener">
           <span class="kz-ico">${ICON.wa}</span>
