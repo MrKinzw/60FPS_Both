@@ -10,7 +10,7 @@
 
   const CONFIG = {
     storeUrl: "https://mrkinzw.github.io/60FPS_Both/",
-    cssUrl: "./kinzw.css?v=3",
+    cssUrl: "./kinzw.css?v=4",
     brand1: "Kinzw",
     brand2: "Quality",
     tagline: "متجر الجودة · كل شي عندنا بأعلى مستوى",
@@ -39,6 +39,21 @@
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const wa = (msg) => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg || "السلام عليكم، عندي استفسار");
   const local = "0" + CONFIG.whatsapp.replace(/^966/, "");
+
+  const setFaviconAndTitle = () => {
+    document.title = `${CONFIG.brand1} ${CONFIG.brand2}`;
+    const svg = encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><path d="M60 6l44 24v60L60 114 16 90V30z" fill="#0c0406" stroke="#ff2a45" stroke-width="6"/><path d="M44 34h11v21l23-21h14L68 58l25 28H78L55 61v25H44z" fill="#ff2a45"/><path d="M30 96h60" stroke="#ffb347" stroke-width="5" stroke-linecap="round"/></svg>`
+    );
+    let link = $('link[rel~="icon"]');
+    if (!link) {
+      link = el("link");
+      link.rel = "icon";
+      document.head.appendChild(link);
+    }
+    link.type = "image/svg+xml";
+    link.href = "data:image/svg+xml," + svg;
+  };
 
   if (CONFIG.cssUrl && !$('link[data-kz-css]')) {
     const cssLink = el("link");
@@ -78,6 +93,7 @@
   const cleanLegacyPage = () => {
     document.querySelectorAll("body *").forEach((node) => {
       if (node.closest && node.closest(".kz-root, #kz-welcome")) return;
+      if (node.children && node.children.length > 0) return;
       const txt = (node.textContent || "").trim();
       if (txt.includes("PRIVATE FOR Kinzw") || txt.includes("@UP_6")) {
         node.style.display = "none";
@@ -196,7 +212,7 @@
     const nameInput = $("#kz-buyer-name", root);
     const noteEl = $("#kz-order-note", root);
     const sendWaBtn = $("#kz-send-wa", root);
-    let lastPlan = { label: CONFIG.product.monthLabel, price: CONFIG.product.monthPrice, url: CONFIG.product.monthPayUrl };
+    let lastPlan = { key: "month", label: CONFIG.product.monthLabel, price: CONFIG.product.monthPrice, url: CONFIG.product.monthPayUrl };
 
     const buildTargetUrl = (baseUrl, buyer) =>
       `${baseUrl}&name=${encodeURIComponent(buyer)}`;
@@ -247,6 +263,7 @@
   };
 
   const init = () => {
+    setFaviconAndTitle();
     cleanLegacyPage();
     try { welcome(); } catch (e) { console.warn("Kinzw welcome:", e); }
     try { contact(); } catch (e) { console.warn("Kinzw contact:", e); }

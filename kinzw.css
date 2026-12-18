@@ -16,21 +16,7 @@ body {
   font-family: "Cairo", system-ui, -apple-system, sans-serif !important;
 }
 
-body [class*="code"],
-body [class*="key"],
-body [class*="otp"],
-body [class*="token"],
-body [class*="dots"],
-body [class*="boxes"],
-body [style*="dashed"],
-body [style*="dotted"] {
-  display: none !important;
-}
-
-body input[placeholder*="KZ-"],
-body input[class*="code"],
-body input[class*="key"] {
-  display: block !important;
+body input[placeholder*="KZ-"] {
   background: #140509 !important;
   color: var(--kz-cream) !important;
   border: 1px solid var(--kz-border) !important;
@@ -88,20 +74,10 @@ body [type="submit"] {
   filter: drop-shadow(0 0 22px rgba(255, 42, 69, 0.45));
 }
 
-#kz-welcome .kz-title {
-  margin: 0;
-  font-size: 2rem;
-  font-weight: 900;
-}
-
+#kz-welcome .kz-title { margin: 0; font-size: 2rem; font-weight: 900; }
 #kz-welcome .kz-title .k { color: #fff; }
 #kz-welcome .kz-title .q { color: var(--kz-gold); }
-
-#kz-welcome .kz-sub {
-  margin: 8px 0 20px;
-  color: var(--kz-muted);
-  font-size: 0.98rem;
-}
+#kz-welcome .kz-sub { margin: 8px 0 20px; color: var(--kz-muted); font-size: 0.98rem; }
 
 #kz-welcome .kz-progress {
   background: rgba(255, 255, 255, 0.05);
@@ -110,31 +86,10 @@ body [type="submit"] {
   padding: 14px 16px;
 }
 
-#kz-welcome .kz-num {
-  font-size: 1.5rem;
-  font-weight: 900;
-  color: var(--kz-cream);
-}
-
-#kz-welcome .kz-bar {
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.09);
-  overflow: hidden;
-  margin: 8px 0;
-}
-
-#kz-welcome .kz-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, var(--kz-red), var(--kz-gold));
-  transition: width 0.1s linear;
-}
-
-#kz-welcome .kz-status {
-  font-size: 0.85rem;
-  color: var(--kz-muted);
-}
+#kz-welcome .kz-num { font-size: 1.5rem; font-weight: 900; color: var(--kz-cream); }
+#kz-welcome .kz-bar { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); overflow: hidden; margin: 8px 0; }
+#kz-welcome .kz-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--kz-red), var(--kz-gold)); transition: width 0.1s linear; }
+#kz-welcome .kz-status { font-size: 0.85rem; color: var(--kz-muted); }
 
 #kz-welcome .kz-ember {
   position: absolute;
@@ -145,9 +100,7 @@ body [type="submit"] {
   animation: kzRise linear infinite;
 }
 
-@keyframes kzRise {
-  to { transform: translateY(-105vh); opacity: 0; }
-}
+@keyframes kzRise { to { transform: translateY(-105vh); opacity: 0; } }
 
 .kz-root {
   position: fixed;
@@ -249,11 +202,7 @@ body [type="submit"] {
 
 .kz-name-input:focus { border-color: var(--kz-gold); }
 
-.kz-plans {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
+.kz-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
 .kz-btn {
   position: relative;
@@ -280,12 +229,7 @@ body [type="submit"] {
 .kz-btn small { font-size: 0.72rem; opacity: 0.92; font-weight: 700; }
 .kz-btn strong { font-size: 0.92rem; font-weight: 900; }
 
-.kz-note {
-  margin: 8px 0 0;
-  font-size: 0.75rem;
-  color: var(--kz-cream);
-  min-height: 18px;
-}
+.kz-note { margin: 8px 0 0; font-size: 0.75rem; color: var(--kz-cream); min-height: 18px; }
 
 .kz-send-wa {
   display: block;
@@ -340,6 +284,4 @@ body [type="submit"] {
   pointer-events: none;
 }
 
-@keyframes kzRip {
-  to { transform: scale(2.8); opacity: 0; }
-}
+@keyframes kzRip { to { transform: scale(2.8); opacity: 0; } }

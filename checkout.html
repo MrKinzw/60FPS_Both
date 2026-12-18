@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet" />
 
-  <!-- مكتبة Moyasar Payment Form الرسمية -->
   <link rel="stylesheet" href="https://cdn.moyasar.com/mpf/1.14.0/moyasar.css" />
   <script src="https://cdn.moyasar.com/mpf/1.14.0/moyasar.js"></script>
 
@@ -92,7 +91,6 @@
     }
     .kz-field input:focus { border-color: var(--kz-gold); }
 
-    /* تخصيص مظهر نموذج Moyasar ليتطابق مع Kinzw Quality */
     .mysr-form {
       background: rgba(12, 4, 6, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -120,9 +118,23 @@
       font-weight: 800 !important;
     }
 
+    .kz-wa-confirm {
+      display: block;
+      margin-top: 12px;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--kz-cream);
+      border: 1px dashed rgba(255, 179, 71, 0.55);
+      background: rgba(255, 179, 71, 0.08);
+    }
+
     .kz-back {
       display: block;
-      margin-top: 14px;
+      margin-top: 12px;
       text-align: center;
       color: var(--kz-muted);
       text-decoration: none;
@@ -179,18 +191,19 @@
       <input id="kz-customer-name" type="text" placeholder="اكتب اسمك الكامل أو اسم حسابك..." />
     </div>
 
-    <!-- هنا يظهر نموذج Moyasar -->
     <div class="mysr-form"></div>
 
     <div class="kz-status-box" id="kz-status-box"></div>
 
+    <a class="kz-wa-confirm" id="kz-wa-confirm" href="#" target="_blank" rel="noopener">إرسال الاسم وتأكيد الدفع على واتساب</a>
     <a class="kz-back" href="./Index.html">← العودة إلى المتجر</a>
   </main>
 
   <script>
     (() => {
-      // ضع هنا Publishable Key من لوحة Moyasar (يبدأ بـ pk_test_ للتجربة أو pk_live_ للإطلاق)
-      const PUBLISHABLE_KEY = "pk_live_L7FBSaMS2dPx3gi9Wv5fERouatbyDknF1Buo7wHu";
+      // ضع Publishable Key من لوحة Moyasar (لا تضع Secret Key أبدًا)
+      const PUBLISHABLE_KEY = "pk_test_PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+      const WHATSAPP_NUMBER = "966578028086";
 
       const params = new URLSearchParams(location.search);
       const planKey = params.get("plan") === "lifetime" ? "lifetime" : "month";
@@ -200,13 +213,13 @@
         month: {
           label: "باقة الشهر",
           sub: "دفع شهري - TikTok 60",
-          amountHalalas: 999, // 9.99 SAR
+          amountHalalas: 999,
           priceText: "9.99 ريال"
         },
         lifetime: {
           label: "باقة مدى الحياة",
           sub: "دفعة واحدة - TikTok 60",
-          amountHalalas: 3999, // 39.99 SAR
+          amountHalalas: 3999,
           priceText: "39.99 ريال"
         }
       };
@@ -218,6 +231,20 @@
 
       const nameInput = document.getElementById("kz-customer-name");
       nameInput.value = initialName;
+
+      const waConfirm = document.getElementById("kz-wa-confirm");
+      const status = params.get("status") || "";
+      const paymentId = params.get("id") || "";
+
+      const syncWaConfirm = () => {
+        const buyer = (nameInput.value || "").trim() || "غير مكتوب";
+        const text =
+          `طلب جديد - Kinzw Quality\n` +
+          `الاسم: ${buyer}\n` +
+          `الباقة: ${selected.label} (${selected.priceText})` +
+          (paymentId ? `\nرقم العملية: ${paymentId}` : "");
+        waConfirm.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+      };
 
       const getDescription = () => {
         const customer = (nameInput.value || "").trim() || "غير مكتوب";
@@ -233,8 +260,13 @@
           currency: "SAR",
           description: getDescription(),
           publishable_api_key: PUBLISHABLE_KEY,
-          callback_url: location.origin + location.pathname + "?plan=" + planKey + "&done=1",
-          methods: ["creditcard"], // أضف "applepay" إذا فعّلته في لوحة Moyasar وتوثيق النطاق
+          callback_url: location.origin + location.pathname + "?plan=" + planKey + "&done=1&name=" + encodeURIComponent((nameInput.value || "").trim()),
+          methods: ["creditcard", "applepay"],
+          apple_pay: {
+            country: "SA",
+            label: "Kinzw Quality",
+            validate_merchant_url: "https://api.moyasar.com/v1/applepay/initiate"
+          },
           metadata: {
             plan: planKey,
             customer_name: (nameInput.value || "").trim() || "غير مكتوب"
@@ -243,18 +275,18 @@
       };
 
       if (params.get("done") === "1") {
-        const status = params.get("status") || "";
-        const paymentId = params.get("id") || "";
         const box = document.getElementById("kz-status-box");
         box.classList.add("on");
         if (status === "paid") {
-          box.innerHTML = `تم الدفع بنجاح! رقم العملية: <b>${paymentId}</b><br>أرسل هذا الرقم على واتساب لتفعيل اشتراكك فورًا.`;
+          box.innerHTML = `تم الدفع بنجاح! رقم العملية: <b>${paymentId}</b><br>اضغط زر واتساب بالأسفل لإرسال اسمك ورقم العملية لتفعيل اشتراكك.`;
         } else {
           box.innerHTML = `حالة العملية: <b>${status || "غير مكتملة"}</b>. يمكنك المحاولة مرة أخرى.`;
         }
       }
 
+      nameInput.addEventListener("input", syncWaConfirm);
       nameInput.addEventListener("change", initForm);
+      syncWaConfirm();
       initForm();
     })();
   </script>
